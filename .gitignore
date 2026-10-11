@@ -1,0 +1,111 @@
+# ==========================================
+# C# / .NET / Visual Studio
+# ==========================================
+[Oo]bj/
+[Bb]in/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+.vs/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+*.snupkg
+[Tt]est[Rr]esult*[Ss]/
+[Bb]uild/
+
+# ==========================================
+# Java / Maven / Gradle / IDEs
+# ==========================================
+# Build outputs
+target/
+build/
+.gradle/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Maven wrapper jar (по желанию можно убрать, если хотите коммитить wrapper)
+.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# C++ / CMake / Visual Studio / Makefiles
+# ==========================================
+# Object and temporary files
+*.obj
+*.o
+*.a
+*.lib
+*.dylib
+*.lo
+*.la
+
+# Precompiled headers
+*.pch
+*.gch
+*.ilk
+
+# Executables and libraries
+*.exe
+*.out
+*.app
+*.pdb
+*.idb
+*.exp
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+_deps/
+
+# Visual Studio C++ (дополнительно к .vs)
+*.ipch
+ipch/
+
+# ==========================================
+# Общие / Системные файлы
+# ==========================================
+# ОС
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.temp
+
+# Среда разработки / Редакторы
+.vscode/
+*.swp
+*.swo
+*~
