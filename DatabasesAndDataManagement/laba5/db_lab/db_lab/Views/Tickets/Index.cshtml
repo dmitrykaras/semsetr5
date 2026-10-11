@@ -1,0 +1,40 @@
+﻿@model IEnumerable<RailwayBooking.Models.Ticket>
+
+<h2>Продажи билетов</h2>
+
+<p>Всего записей в модели: @(Model != null ? Model.Count() : 0)</p>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Поезд</th>
+            <th>Пассажир</th>
+            <th>Место</th>
+            <th>Цена (руб.)</th>
+            <th>Дата и время покупки</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ID</td>
+                    <td>@(item.Trip != null ? item.Trip.TrainNumber : item.TripID.ToString())</td>
+                    <td>@(item.Passenger != null ? item.Passenger.FullName : item.PassengerID.ToString())</td>
+                    <td>@item.SeatNumber</td>
+                    <td>@item.Price</td>
+                    <td>@item.PurchaseTime.ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-danger">Список билетов пуст или Model == null</td>
+            </tr>
+        }
+    </tbody>
+</table>

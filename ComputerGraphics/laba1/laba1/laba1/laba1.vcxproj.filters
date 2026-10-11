@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Dependencies">
+      <UniqueIdentifier>{e8f36a21-a0fa-4fb1-a403-40d63ebb774a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies\GLFW">
+      <UniqueIdentifier>{ca4d5714-cbab-4add-a849-b992a32ac359}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies\GLAD">
+      <UniqueIdentifier>{0f8e008c-f8fe-45ce-bf9e-ea9f84003f62}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\dmitr\Downloads\glfw-3.5.1.bin.WIN64\include\GLFW\glfw3.h">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\dmitr\Downloads\glfw-3.5.1.bin.WIN64\include\GLFW\glfw3native.h">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\dmitr\Downloads\glad\include\glad\glad.h">
+      <Filter>Dependencies\GLAD</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\dmitr\Downloads\glad\include\KHR\khrplatform.h">
+      <Filter>Dependencies\GLAD</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Dependencies\GLAD\glad.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
