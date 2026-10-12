@@ -1,0 +1,8 @@
+@model Passenger
+@{ ViewData["Title"] = "Новый пассажир"; }
+<h2>Новый пассажир</h2>
+<form asp-action="Create" method="post" class="col-md-6">
+    <partial name="_Fields" model="Model" />
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a class="btn btn-secondary" asp-action="Index">Отмена</a>
+</form>

@@ -1,0 +1,12 @@
+@model Station
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="mb-3">
+    <label asp-for="Name" class="form-label">Название</label>
+    <input asp-for="Name" class="form-control" maxlength="100" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="City" class="form-label">Город</label>
+    <input asp-for="City" class="form-control" maxlength="100" />
+    <span asp-validation-for="City" class="text-danger"></span>
+</div>

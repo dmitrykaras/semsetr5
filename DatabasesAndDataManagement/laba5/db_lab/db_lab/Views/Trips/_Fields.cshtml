@@ -1,0 +1,27 @@
+@model Trip
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="mb-3">
+    <label asp-for="TrainNumber" class="form-label">Номер поезда</label>
+    <input asp-for="TrainNumber" class="form-control" maxlength="10" />
+    <span asp-validation-for="TrainNumber" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DepartureStationID" class="form-label">Станция отправления</label>
+    <select asp-for="DepartureStationID" asp-items="(SelectList)ViewBag.DepartureStations" class="form-select"></select>
+    <span asp-validation-for="DepartureStationID" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ArrivalStationID" class="form-label">Станция прибытия</label>
+    <select asp-for="ArrivalStationID" asp-items="(SelectList)ViewBag.ArrivalStations" class="form-select"></select>
+    <span asp-validation-for="ArrivalStationID" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DepartureTime" class="form-label">Время отправления (UTC)</label>
+    <input asp-for="DepartureTime" class="form-control" />
+    <span asp-validation-for="DepartureTime" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ArrivalTime" class="form-label">Время прибытия (UTC)</label>
+    <input asp-for="ArrivalTime" class="form-control" />
+    <span asp-validation-for="ArrivalTime" class="text-danger"></span>
+</div>

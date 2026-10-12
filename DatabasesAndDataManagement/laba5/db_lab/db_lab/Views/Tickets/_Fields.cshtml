@@ -1,0 +1,22 @@
+@model Ticket
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="mb-3">
+    <label asp-for="TripID" class="form-label">Рейс</label>
+    <select asp-for="TripID" asp-items="(SelectList)ViewBag.Trips" class="form-select"></select>
+    <span asp-validation-for="TripID" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="PassengerID" class="form-label">Пассажир</label>
+    <select asp-for="PassengerID" asp-items="(SelectList)ViewBag.Passengers" class="form-select"></select>
+    <span asp-validation-for="PassengerID" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="SeatNumber" class="form-label">Место</label>
+    <input asp-for="SeatNumber" class="form-control" min="1" />
+    <span asp-validation-for="SeatNumber" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Price" class="form-label">Цена (руб.)</label>
+    <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>

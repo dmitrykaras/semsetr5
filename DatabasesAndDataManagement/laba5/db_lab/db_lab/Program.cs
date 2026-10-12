@@ -1,3 +1,5 @@
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using RailwayBooking.Data;
 using RailwayBooking.Models;
@@ -19,6 +21,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Инвариантная культура: числа с точкой (type=number в браузере)
+var invariant = new[] { CultureInfo.InvariantCulture };
+app.UseRequestLocalization(new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(CultureInfo.InvariantCulture),
+    SupportedCultures = invariant,
+    SupportedUICultures = invariant
+});
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
@@ -30,4 +41,4 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+app.Run();
