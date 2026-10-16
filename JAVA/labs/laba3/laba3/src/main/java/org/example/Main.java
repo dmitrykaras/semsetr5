@@ -36,7 +36,7 @@ public class Main {
 
         // Главный цикл консольного меню
         while (true) {
-            System.out.println("\n=== СПИСОК ДОСТУПНЫХ КОМПОНЕНТОВ ===");
+            System.out.println("\nСписок доступных компонентов");
             for (int i = 0; i < instances.size(); i++) {
                 Object inst = instances.get(i);
                 Component compAnnotation = inst.getClass().getAnnotation(Component.class);
@@ -77,7 +77,7 @@ public class Main {
 
             // Подменю выбора метода
             while (true) {
-                System.out.println("\n--- Доступные методы для [" + selectedClass.getSimpleName() + "] ---");
+                System.out.println("\nДоступные методы для [" + selectedClass.getSimpleName() + "]");
                 for (int i = 0; i < callableMethods.size(); i++) {
                     Method m = callableMethods.get(i);
                     Callable callableAnnotation = m.getAnnotation(Callable.class);
