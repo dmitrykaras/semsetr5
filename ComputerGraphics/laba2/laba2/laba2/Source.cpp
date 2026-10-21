@@ -4,27 +4,6 @@
 #include <string>
 #include <cmath>
 
-// ============================================================================
-//  Лабораторная работа №2
-//  "Работа с 3D изображением. Использование источников освещения"
-//
-//  Инициалы К, Д, А выводятся в виде объёмных букв (брусья с толщиной),
-//  расставленных по кругу ("карусель"). Сцена освещается тремя цветными
-//  точечными источниками света. У каждой буквы свой материал.
-//  Вся композиция вращается вокруг произвольной оси; направление и скорость
-//  вращения меняются с клавиатуры.
-//
-//  Управление:
-//    1            - включить / выключить вращение
-//    Up / Down    - увеличить / уменьшить скорость вращения
-//    Left / Right - направление вращения (против / по часовой стрелки)
-//    X, Y, Z      - включить / выключить составляющую оси вращения
-//                   (например X+Y даёт диагональную ось)
-//    4, 5, 6      - включить / выключить источник света №1 / №2 / №3
-//    0            - сбросить положение композиции
-//    Esc          - выход
-// ============================================================================
-
 const float PI = 3.14159265358979f;
 
 //  Состояние программы (меняется из key_callback)
@@ -72,19 +51,19 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
 
 //  Геометрия: объёмные буквы из брусьев
 
-// Размеры буквы (локальная система координат, центр буквы в (0,0,0))
+// Размеры буквы
 const float LW = 2.0f; // ширина
 const float LH = 3.0f; // высота
 const float LT = 0.45f; // толщина штриха (в плоскости буквы)
 const float LD = 0.60f; // глубина (выдавливание вдоль оси Z)
 
-// Одна плоская грань, разбитая сеткой nu x nv квадратиков.
-// Разбиение нужно, потому что в фиксированном конвейере освещение считается
-// в вершинах: на одном большом квадрате блик был бы "размазан" или потерян.
-// p - начальный угол, u и v - рёбра грани, n - нормаль.
+// Одна плоская грань, разбитая сеткой nu x nv квадратиков
+// p - начальный угол, u и v - рёбра грани, n - нормаль
 void drawFace(const float p[3], const float u[3], const float v[3],
     const float n[3], int nu, int nv)
 {
+    // Разбиение нужно, потому что в фиксированном конвейере освещение считается
+    // в вершинах: на одном большом квадрате блик был бы "размазан" или потерян
     glNormal3fv(n);
     glBegin(GL_QUADS);
     for (int i = 0; i < nu; ++i) {
@@ -107,8 +86,8 @@ int segs(float len)
     return s < 1 ? 1 : s;
 }
 
-// Объёмный брус: отрезок (x1,y1)-(x2,y2) шириной t, выдавленный по Z на глубину d.
-// Это аналог drawLine() но уже с толщиной и глубиной.
+// Объёмный брус: отрезок (x1,y1)-(x2,y2) шириной t, выдавленный по Z на глубину d
+// аналог drawLine() но уже с толщиной и глубиной
 void drawBar(float x1, float y1, float x2, float y2, float t = LT, float d = LD)
 {
     float dx = x2 - x1, dy = y2 - y1;
@@ -227,7 +206,7 @@ void drawA()
 }
 
 
-//  Материалы
+// Материалы
 struct Material {
     float ambient[4];
     float diffuse[4];
@@ -283,7 +262,8 @@ struct LightDef {
 
 // Три цветных точечных источника
 const LightDef LIGHTS[3] = {
-    { -75.0f, 4.6f, -1.9f, { 1.0f, 0.15f, 0.15f } }, // красный
+    // { -75.0f, 4.6f, -1.9f, { 1.0f, 0.15f, 0.15f } }, // красный
+    { -75.0f, 4.6f, -1.9f,{ 1.0f, 1.0f, 1.0f } }, // красный
     {   0.0f, 4.6f, -1.9f, { 0.15f, 1.0f, 0.15f } }, // зелёный
     {  75.0f, 4.6f, -1.9f, { 0.25f, 0.35f, 1.0f } }, // синий
 };
@@ -323,7 +303,7 @@ void setupLights()
     }
 }
 
-// Маленький куб-маркер на месте источника (чтобы было видно, где он стоит)
+// Маленький куб-маркер на месте источника
 void drawLightMarkers()
 {
     glDisable(GL_LIGHTING);
@@ -349,7 +329,7 @@ void drawLightMarkers()
 }
 
 
-//  Накопленная матрица ориентации композиции
+// Накопленная матрица ориентации композиции
 float orient[16] = { 1,0,0,0,  0,1,0,0,  0,0,1,0,  0,0,0,1 };
 
 void resetOrientation()
@@ -357,7 +337,7 @@ void resetOrientation()
     for (int i = 0; i < 16; ++i) orient[i] = (i % 5 == 0) ? 1.0f : 0.0f;
 }
 
-// Борьба с накоплением ошибок округления: делаем столбцы 3x3 ортонормированными
+// Делаем столбцы 3x3 ортонормированными
 void orthonormalize()
 {
     float* c0 = &orient[0]; float* c1 = &orient[4]; float* c2 = &orient[8];
@@ -369,7 +349,7 @@ void orthonormalize()
     float d = c1[0] * c0[0] + c1[1] * c0[1] + c1[2] * c0[2];
     for (int i = 0; i < 3; ++i) c1[i] -= d * c0[i];
     norm(c1);
-    c2[0] = c0[1] * c1[2] - c0[2] * c1[1];      // c2 = c0 x c1
+    c2[0] = c0[1] * c1[2] - c0[2] * c1[1]; // c2 = c0 x c1
     c2[1] = c0[2] * c1[0] - c0[0] * c1[2];
     c2[2] = c0[0] * c1[1] - c0[1] * c1[0];
 }
@@ -381,19 +361,17 @@ void rotateOrientation(float angleDeg)
     glLoadIdentity();
     // Ось - сумма включённых координатных осей (glRotatef сам её нормирует)
     glRotatef(angleDeg, axisX ? 1.0f : 0.0f, axisY ? 1.0f : 0.0f, axisZ ? 1.0f : 0.0f);
-    glMultMatrixf(orient);                      // новый поворот * прежняя ориентация
+    glMultMatrixf(orient); // новый поворот * прежняя ориентация
     glGetFloatv(GL_MODELVIEW_MATRIX, orient);
     glPopMatrix();
     orthonormalize();
 }
 
-
-//  main
 int main()
 {
     if (!glfwInit()) return -1;
 
-    GLFWwindow* window = glfwCreateWindow(1000, 700, "Lab 2", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(1000, 700, "Laba 2", NULL, NULL);
     if (window == NULL) {
         glfwTerminate();
         return -1;
@@ -406,7 +384,7 @@ int main()
     glfwSetKeyCallback(window, key_callback);
 
     //  Одноразовая настройка состояния OpenGL 
-    glEnable(GL_DEPTH_TEST); // объёмное изображение -> нужен буфер глубины
+    glEnable(GL_DEPTH_TEST); // для объёмных изображений нужен буфер глубины
     glEnable(GL_LIGHTING); // включаем расчёт освещения
     glEnable(GL_NORMALIZE); // нормали остаются единичными при любых преобразованиях
     glShadeModel(GL_SMOOTH);
@@ -434,7 +412,7 @@ int main()
         titleTimer += dt;
         if (titleTimer > 0.25) {
             titleTimer = 0.0;
-            std::string t = "Lab 2 | rotation: ";
+            std::string t = "Laba 2 | rotation: ";
             t += isRotating ? "ON" : "OFF";
             t += " | speed: " + std::to_string((int)rotSpeed) + " deg/s";
             t += rotDir > 0 ? " | dir: CCW" : " | dir: CW";
@@ -481,6 +459,7 @@ int main()
         const Material* mats[3] = { &MAT_K, &MAT_D, &MAT_A };
         for (int i = 0; i < 3; ++i) {
             glPushMatrix();
+            // ПОРЯДОК ВАЖЕН!
             glRotatef(letterBaseAngle[i], 0.0f, 1.0f, 0.0f);
             glTranslatef(0.0f, 0.0f, ringR);
             applyMaterial(*mats[i]);

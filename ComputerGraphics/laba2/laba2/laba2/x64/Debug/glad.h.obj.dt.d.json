@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "c:\\users\\dmitr\\downloads\\glad\\include\\glad\\glad.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "d:\\study\\semestr5\\computergraphics\\laba2\\laba2\\dependencies\\glad\\include\\khr\\khrplatform.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}
