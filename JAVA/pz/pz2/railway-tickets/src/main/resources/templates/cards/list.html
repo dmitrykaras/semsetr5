@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div class="page-head">
+        <h1>Карты пассажиров</h1>
+        <a class="btn btn-primary" th:href="@{/cards/new}">+ Добавить карту</a>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Номер карты</th>
+            <th>Категория</th>
+            <th>Скидка, %</th>
+            <th>Дата выдачи</th>
+            <th>Пассажир</th>
+            <th class="actions">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="empty-row"><td colspan="6">Список пока не отображается</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div class="page-head">
+        <h1 th:text="${title}">Билет</h1>
+    </div>
+
+    <div class="tabs" th:unless="${editMode}">
+        <a th:href="@{/tickets/new(type='long')}" th:classappend="${type == 'long'} ? 'active'">Дальнего следования</a>
+        <a th:href="@{/tickets/new(type='suburban')}" th:classappend="${type == 'suburban'} ? 'active'">Пригородный</a>
+        <a th:href="@{/tickets/new(type='baggage')}" th:classappend="${type == 'baggage'} ? 'active'">Багажная квитанция</a>
+    </div>
+
+    <form class="card" th:action="@{/tickets}" method="post">
+        <input type="hidden" name="type" th:value="${type}">
+        <input type="hidden" name="id" th:if="${editMode}" th:value="${id}">
+        <p class="muted" th:text="'Тип: ' + ${typeTitle}">Тип: Билет</p>
+
+        <div class="form-grid">
+            <!-- Общие поля базового класса Ticket -->
+            <div class="form-group">
+                <label for="ticketNumber">Номер билета</label>
+                <input type="number" id="ticketNumber" name="ticketNumber" min="1" placeholder="1001" required>
+            </div>
+            <div class="form-group">
+                <label for="price">Цена, руб.</label>
+                <input type="number" id="price" name="price" min="0" step="0.01" placeholder="3200.00" required>
+            </div>
+
+            <!-- LongDistanceTicket -->
+            <th:block th:if="${type == 'long'}">
+                <div class="form-group full">
+                    <label for="trainNumber">Номер поезда</label>
+                    <input type="text" id="trainNumber" name="trainNumber" placeholder="016А" required>
+                </div>
+                <div class="form-group">
+                    <label for="carNumber">Вагон</label>
+                    <input type="number" id="carNumber" name="carNumber" min="1" placeholder="7" required>
+                </div>
+                <div class="form-group">
+                    <label for="seatNumber">Место</label>
+                    <input type="number" id="seatNumber" name="seatNumber" min="1" placeholder="23" required>
+                </div>
+            </th:block>
+
+            <!-- SuburbanTicket -->
+            <th:block th:if="${type == 'suburban'}">
+                <div class="form-group">
+                    <label for="zone">Зона</label>
+                    <input type="number" id="zone" name="zone" min="1" placeholder="2" required>
+                </div>
+                <div class="form-group">
+                    <label for="validDays">Срок действия, дней</label>
+                    <input type="number" id="validDays" name="validDays" min="1" placeholder="30" required>
+                </div>
+            </th:block>
+
+            <!-- BaggageTicket -->
+            <th:block th:if="${type == 'baggage'}">
+                <div class="form-group full">
+                    <label for="weightKg">Вес багажа, кг</label>
+                    <input type="number" id="weightKg" name="weightKg" min="0" step="0.1" placeholder="25.5" required>
+                </div>
+            </th:block>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a class="btn" th:href="@{/tickets}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

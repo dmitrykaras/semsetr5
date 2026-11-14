@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="page-head">
+        <h1 th:text="${title}">Карта пассажира</h1>
+    </div>
+    <form class="card" method="post" th:object="${card}"
+          th:action="${editMode} ? @{/cards/{id}(id=${card.id})} : @{/cards}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="cardNumber">Номер карты</label>
+                <input type="text" th:field="*{cardNumber}" placeholder="C-0001" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Категория</label>
+                <select th:field="*{category}" required>
+                    <option value="">— выберите категорию —</option>
+                    <option value="Взрослый">Взрослый</option>
+                    <option value="Студент">Студент</option>
+                    <option value="Пенсионер">Пенсионер</option>
+                    <option value="Ребёнок">Ребёнок</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="discountPercent">Размер скидки, %</label>
+                <input type="number" th:field="*{discountPercent}" min="0" max="100" step="0.5" placeholder="50" required>
+            </div>
+            <div class="form-group">
+                <label for="issueDate">Дата выдачи</label>
+                <input type="date" th:field="*{issueDate}" required>
+            </div>
+            <div class="form-group full">
+                <label for="passengerId">Пассажир</label>
+                <select id="passengerId" name="passengerId" required>
+                    <option value="">— выберите пассажира —</option>
+                    <option th:each="p : ${passengers}" th:value="${p.id}"
+                            th:selected="${p.id == selectedPassengerId}"
+                            th:text="${p.fullName + ' (' + p.passportNumber + ')'}">Иванов Иван</option>
+                </select>
+                <span class="hint" th:if="${#lists.isEmpty(passengers)}">
+                    Пассажиров нет. Сначала <a th:href="@{/passengers/new}">добавьте пассажира</a>.
+                </span>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a class="btn" th:href="@{/cards}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

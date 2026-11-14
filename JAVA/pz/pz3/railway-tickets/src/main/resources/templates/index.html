@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div class="page-head"><h1>Продажа железнодорожных билетов</h1></div>
+    <p class="muted">Выберите раздел для работы с сущностями.</p>
+    <div class="tiles">
+        <a class="tile" th:href="@{/passengers}"><h3>Пассажиры</h3><p>ФИО, дата рождения, паспорт</p></a>
+        <a class="tile" th:href="@{/cards}"><h3>Карты пассажиров</h3><p>Категория, скидка, дата выдачи</p></a>
+        <a class="tile" th:href="@{/tickets}"><h3>Билеты</h3><p>Дальнего следования, пригородные, багаж</p></a>
+        <a class="tile" th:href="@{/orders}"><h3>Заказы</h3><p>Номер заказа и список билетов</p></a>
+    </div>
+</main>
+</body>
+</html>

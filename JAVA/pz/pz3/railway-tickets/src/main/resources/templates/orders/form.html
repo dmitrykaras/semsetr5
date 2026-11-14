@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="page-head">
+        <h1 th:text="${title}">Заказ</h1>
+    </div>
+    <form class="card" method="post" th:object="${order}"
+          th:action="${editMode} ? @{/orders/{id}(id=${order.id})} : @{/orders}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="orderNumber">Номер заказа</label>
+                <input type="text" th:field="*{orderNumber}" placeholder="ORD-2026-001" required>
+            </div>
+            <div class="form-group">
+                <label for="cardId">Карта пассажира</label>
+                <select id="cardId" name="cardId" required>
+                    <option value="">— выберите карту —</option>
+                    <option th:each="c : ${cards}" th:value="${c.id}"
+                            th:selected="${c.id == selectedCardId}"
+                            th:text="${c.cardNumber + ' — ' + c.passenger.fullName}">C-0001 — Иванов Иван</option>
+                </select>
+                <span class="hint" th:if="${#lists.isEmpty(cards)}">
+                    Карт нет. Сначала <a th:href="@{/cards/new}">добавьте карту</a>.
+                </span>
+            </div>
+        </div>
+
+        <h2>Билеты в заказе</h2>
+        <p class="muted">Отметьте билеты, которые войдут в заказ. Показаны свободные билеты и билеты этого заказа.</p>
+        <table class="table">
+            <thead>
+            <tr>
+                <th class="check"></th>
+                <th>№ билета</th>
+                <th>Тип</th>
+                <th>Описание</th>
+                <th>Цена, руб.</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${availableTickets}">
+                <td><input type="checkbox" name="ticketIds" th:value="${t.id}"
+                           th:checked="${selectedTicketIds.contains(t.id)}"></td>
+                <td th:text="${t.ticketNumber}">1001</td>
+                <td th:text="${t.typeTitle}">Дальнего следования</td>
+                <td th:text="${t.description}">Поезд 016А, вагон 7, место 23</td>
+                <td class="num" th:text="${#numbers.formatDecimal(t.price, 1, 'WHITESPACE', 2, 'COMMA')}">3 200,00</td>
+            </tr>
+            <tr class="empty-row" th:if="${#lists.isEmpty(availableTickets)}">
+                <td colspan="5">Свободных билетов нет. <a th:href="@{/tickets/new}">Создать билет</a></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a class="btn" th:href="@{/orders}">Отмена</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

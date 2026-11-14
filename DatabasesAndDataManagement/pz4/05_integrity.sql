@@ -1,0 +1,3 @@
+ALTER TABLE "Trips" ADD COLUMN "FreeSeats" INT NOT NULL DEFAULT 100,
+    ADD CONSTRAINT chk_free_seats CHECK ("FreeSeats" >= 0);
+ALTER TABLE "Tickets" ADD COLUMN "Version" INT NOT NULL DEFAULT 1;

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' — Продажа ж/д билетов'">Продажа ж/д билетов</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header" th:fragment="nav">
+    <div class="inner">
+        <a class="brand" th:href="@{/}">🚆 Продажа ж/д билетов</a>
+        <nav>
+            <a th:href="@{/passengers}" th:classappend="${active == 'passengers'} ? 'active'">Пассажиры</a>
+            <a th:href="@{/cards}" th:classappend="${active == 'cards'} ? 'active'">Карты</a>
+            <a th:href="@{/tickets}" th:classappend="${active == 'tickets'} ? 'active'">Билеты</a>
+            <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'">Заказы</a>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="messages">
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div class="page-head">
+        <h1>Билеты</h1>
+        <div>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='long')}">+ Дальнего следования</a>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='suburban')}">+ Пригородный</a>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='baggage')}">+ Багажная квитанция</a>
+        </div>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>№ билета</th>
+            <th>Тип</th>
+            <th>Описание</th>
+            <th>Цена, руб.</th>
+            <th class="actions">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="empty-row"><td colspan="5">Список пока не отображается</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

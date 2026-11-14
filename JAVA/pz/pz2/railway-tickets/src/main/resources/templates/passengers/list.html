@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div class="page-head">
+        <h1>Пассажиры</h1>
+        <a class="btn btn-primary" th:href="@{/passengers/new}">+ Добавить пассажира</a>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ФИО</th>
+            <th>Дата рождения</th>
+            <th>Номер паспорта</th>
+            <th class="actions">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="empty-row"><td colspan="4">Список пока не отображается</td></tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
