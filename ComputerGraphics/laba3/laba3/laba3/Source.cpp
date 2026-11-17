@@ -8,16 +8,16 @@
 
 const float PI = 3.14159265358979f;
 
-//  Состояние программы (меняется из key_callback)
-bool  isRotating = true;   // вращение включено
-float rotSpeed = 30.0f;   // скорость вращения, градусов в секунду
-float rotDir = 1.0f;     // +1 / -1 - направление вращения
-bool  axisX = false;      // составляющие оси вращения
+// Состояние программы (меняется из key_callback)
+bool  isRotating = true; // вращение включено
+float rotSpeed = 30.0f; // скорость вращения, градусов в секунду
+float rotDir = 1.0f; // +1 / -1 - направление вращения
+bool  axisX = false; // составляющие оси вращения
 bool  axisY = true;
 bool  axisZ = false;
-bool  texturesOn = true;   // наложение текстур
-bool  fogOn = true;      // туман
-bool  mirrorOn = true;   // отражение в полу
+bool  texturesOn = true; // наложение текстур
+bool  fogOn = true; // туман
+bool  mirrorOn = true; // отражение в полу
 bool  resetRequested = false;
 
 const float SPEED_STEP = 10.0f;
@@ -189,8 +189,8 @@ void setupTextures()
 //  Геометрия: объёмные буквы из брусьев
 
 // Размеры буквы (локальная система координат, центр буквы в (0,0,0))
-const float LW = 2.0f;  // ширина
-const float LH = 3.0f;  // высота
+const float LW = 2.0f; // ширина
+const float LH = 3.0f; // высота
 const float LT = 0.45f; // толщина штриха (в плоскости буквы)
 const float LD = 0.60f; // глубина (выдавливание вдоль оси Z)
 
@@ -243,8 +243,8 @@ void drawBar(float x1, float y1, float x2, float y2, float t = LT, float d = LD)
 {
     float dx = x2 - x1, dy = y2 - y1;
     float len = std::sqrt(dx * dx + dy * dy);
-    dx /= len; dy /= len;     // единичное направление отрезка
-    float nx = -dy, ny = dx;  // единичная нормаль к отрезку (в плоскости XY)
+    dx /= len; dy /= len; // единичное направление отрезка
+    float nx = -dy, ny = dx; // единичная нормаль к отрезку (в плоскости XY)
     float h = t * 0.5f, z0 = -d * 0.5f;
 
     // Четыре угла основания (в плоскости XY)
@@ -311,8 +311,8 @@ void drawK()
     float yB = -LH / 2 + LT * 0.35f;
 
     drawBar(x0, -LH / 2, x0, LH / 2); // вертикаль
-    drawBar(x0, 0.0f, x1, yT);       // верхняя диагональ
-    drawBar(x0, 0.0f, x1, yB);       // нижняя диагональ
+    drawBar(x0, 0.0f, x1, yT); // верхняя диагональ
+    drawBar(x0, 0.0f, x1, yB); // нижняя диагональ
 }
 
 // Буква Д
@@ -326,12 +326,12 @@ void drawD()
     float yBody = -LH / 2 + legH + m;
     float yBot = -LH / 2;
 
-    drawBar(-topW / 2, yTop, topW / 2, yTop);      // верхняя перекладина
-    drawBar(-topW / 2, yTop, xl, yBody);           // левая наклонная
-    drawBar(topW / 2, yTop, xr, yBody);            // правая наклонная
+    drawBar(-topW / 2, yTop, topW / 2, yTop); // верхняя перекладина
+    drawBar(-topW / 2, yTop, xl, yBody); // левая наклонная
+    drawBar(topW / 2, yTop, xr, yBody); // правая наклонная
     drawBar(xl - m * 0.6f, yBody, xr + m * 0.6f, yBody); // нижняя перекладина тела
-    drawBar(xl, yBody, xl, yBot);                  // левая ножка
-    drawBar(xr, yBody, xr, yBot);                  // правая ножка
+    drawBar(xl, yBody, xl, yBot); // левая ножка
+    drawBar(xr, yBody, xr, yBot); // правая ножка
 }
 
 // Буква А
@@ -421,7 +421,7 @@ void setupLights()
 }
 
 
-//  Спецэффекты: туман и отражение в полу
+// Спецэффекты: туман и отражение в полу
 
 const float FLOOR_Y = -1.85f; // высота пола
 const float FOG_COLOR[4] = { 0.055f, 0.070f, 0.105f, 1.0f };
@@ -432,8 +432,8 @@ void setupFog()
     glEnable(GL_FOG);
     glFogi(GL_FOG_MODE, GL_LINEAR);
     glFogfv(GL_FOG_COLOR, FOG_COLOR);
-    glFogf(GL_FOG_START, 10.0f);  // до этого расстояния туман не виден
-    glFogf(GL_FOG_END, 26.0f);    // здесь объект полностью "растворяется"
+    glFogf(GL_FOG_START, 10.0f); // до этого расстояния туман не виден
+    glFogf(GL_FOG_END, 26.0f); // здесь объект полностью "растворяется"
     glHint(GL_FOG_HINT, GL_NICEST);
 }
 
@@ -505,7 +505,7 @@ void drawReflection(const float orient[16])
 
     glPushMatrix();
     glTranslatef(0.0f, 2.0f * FLOOR_Y, 0.0f); // зеркало относительно пола
-    glScalef(1.0f, -1.0f, 1.0f);              // собственно отражение
+    glScalef(1.0f, -1.0f, 1.0f); // собственно отражение
     glMultMatrixf(orient);
     drawLetters(0.32f);
     glPopMatrix();
@@ -515,7 +515,7 @@ void drawReflection(const float orient[16])
 }
 
 
-//  Накопленная матрица ориентации композиции
+// Накопленная матрица ориентации композиции
 
 float orient[16] = { 1,0,0,0,  0,1,0,0,  0,0,1,0,  0,0,0,1 };
 
@@ -559,7 +559,7 @@ void rotateOrientation(float angleDeg)
 }
 
 
-//  main
+// main
 
 int main()
 {
@@ -578,12 +578,12 @@ int main()
 
     glfwSetKeyCallback(window, key_callback);
 
-    //  Одноразовая настройка состояния OpenGL
-    glEnable(GL_DEPTH_TEST);   // для объёмных изображений нужен буфер глубины
-    glEnable(GL_MULTISAMPLE);  // сглаживание
+    // Одноразовая настройка состояния OpenGL
+    glEnable(GL_DEPTH_TEST); // для объёмных изображений нужен буфер глубины
+    glEnable(GL_MULTISAMPLE); // сглаживание
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
-    glEnable(GL_NORMALIZE);    // нормали единичны при любых преобразованиях
+    glEnable(GL_NORMALIZE); // нормали единичны при любых преобразованиях
     glShadeModel(GL_SMOOTH);
     glLightModeli(GL_LIGHT_MODEL_LOCAL_VIEWER, GL_TRUE); // более точные блики
     float globalAmbient[4] = { 0.26f, 0.27f, 0.30f, 1.0f };
