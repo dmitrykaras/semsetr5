@@ -1,0 +1,10 @@
+"origin","dest","n","Место"
+"EWR","ORD",5828,1
+"EWR","BOS",5247,2
+"EWR","SFO",5064,3
+"JFK","LAX",11159,1
+"JFK","SFO",8109,2
+"JFK","BOS",5773,3
+"LGA","ATL",10040,1
+"LGA","ORD",8507,2
+"LGA","CLT",5961,3
