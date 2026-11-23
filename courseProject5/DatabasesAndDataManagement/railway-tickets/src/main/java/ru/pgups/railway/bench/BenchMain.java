@@ -13,6 +13,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.SplittableRandom;
 
 /**
@@ -22,9 +24,13 @@ import java.util.SplittableRandom;
  *   --scales=1000,10000,100000   число заказов на каждом шаге
  *   --durability=strict|relaxed  strict: фиксация на диск при каждой записи в обеих СУБД (по умолчанию)
  *   --out=bench-results.csv      файл результатов (дописывается)
+ *   --scenarios=a,b,c            только указанные сценарии (загрузка и размер выполняются всегда)
  *   --seed=42
  */
 public final class BenchMain {
+
+    /** null = все сценарии */
+    private static Set<String> enabled = null;
 
     private static final String HEADER =
             "db,variant,durability,scale,scenario,ops,total_ms,mean_ms,p50_ms,p95_ms,p99_ms,max_ms,value";
@@ -68,6 +74,9 @@ public final class BenchMain {
         String durability = a.getOrDefault("durability", "strict");
         boolean strict = !durability.equals("relaxed");
         long seed = Long.parseLong(a.getOrDefault("seed", "42"));
+        if (a.containsKey("scenarios")) {
+            enabled = Set.of(a.get("scenarios").split(","));
+        }
         Path out = Path.of(a.getOrDefault("out", "bench-results.csv"));
         String pgUrl = a.getOrDefault("pg-url", "jdbc:postgresql://localhost:5434/railway?reWriteBatchedInserts=true");
         String mongoUri = a.getOrDefault("mongo-uri", "mongodb://localhost:27018");
@@ -140,37 +149,43 @@ public final class BenchMain {
         // ---- сценарии чтения (одни и те же id у всех СУБД: seed одинаковый) ----
         long seed = gen.seed;
         SplittableRandom r1 = new SplittableRandom(seed + 1);
-        emit(out, store, durability, scale, "order_full",
-                measure(500, 3000, i -> store.orderFull(1 + r1.nextLong(scale))));
+        scenario(out, store, durability, scale, "order_full",
+                () -> measure(500, 3000, i -> store.orderFull(1 + r1.nextLong(scale))));
 
         SplittableRandom r2 = new SplittableRandom(seed + 2);
-        emit(out, store, durability, scale, "tickets_by_train",
-                measure(100, 1000, i -> store.ticketsByTrain(DataGenerator.train(1 + r2.nextInt(gen.trains)))));
+        scenario(out, store, durability, scale, "tickets_by_train",
+                () -> measure(100, 1000, i -> store.ticketsByTrain(DataGenerator.train(1 + r2.nextInt(gen.trains)))));
 
         SplittableRandom r3 = new SplittableRandom(seed + 3);
-        emit(out, store, durability, scale, "orders_of_card",
-                measure(500, 3000, i -> store.ordersOfCard(1 + r3.nextLong(gen.cards))));
+        scenario(out, store, durability, scale, "orders_of_card",
+                () -> measure(500, 3000, i -> store.ordersOfCard(1 + r3.nextLong(gen.cards))));
 
         int aggWarmup = scale <= 100_000 ? 1 : 0;
         int aggRuns = scale <= 100_000 ? 5 : 3;
-        emit(out, store, durability, scale, "aggregation_revenue",
-                measure(aggWarmup, aggRuns, i -> store.revenueChecksum()));   // value = сумма в копейках
+        scenario(out, store, durability, scale, "aggregation_revenue",
+                () -> measure(aggWarmup, aggRuns, i -> store.revenueChecksum()));   // value = сумма в копейках
 
         // ---- сценарии записи (после чтения, т.к. меняют данные) ----
         SplittableRandom r4 = new SplittableRandom(seed + 4);
-        emit(out, store, durability, scale, "update_ticket",
-                measure(200, 2000, i -> {
+        scenario(out, store, durability, scale, "update_ticket",
+                () -> measure(200, 2000, i -> {
                     long orderId = 1 + r4.nextLong(scale);
                     store.updateTicketPrice(orderId * 10 + 1, 1000 + (i % 50) * 10);
                     return 1;
                 }));
 
         List<Order> newOrders = gen.orders(scale + 1, scale + 1100);
-        emit(out, store, durability, scale, "create_order",
-                measure(100, 1000, i -> {
+        scenario(out, store, durability, scale, "create_order",
+                () -> measure(100, 1000, i -> {
                     store.createOrder(newOrders.get(i));
                     return 1;
                 }));
+    }
+
+    private static void scenario(Path out, Store store, String durability, long scale, String name,
+                                 Callable<Stats> body) throws Exception {
+        if (enabled != null && !enabled.contains(name)) return;
+        emit(out, store, durability, scale, name, body.call());
     }
 
     private static Stats measure(int warmup, int ops, Op op) throws Exception {

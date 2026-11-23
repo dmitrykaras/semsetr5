@@ -243,6 +243,8 @@ public final class MongoStore implements Store {
 
     @Override
     public long sizeBytes() {
+        // без fsync WiredTiger ещё не записал данные в файлы и dbStats занижает размер
+        client.getDatabase("admin").runCommand(new Document("fsync", 1));
         Document stats = db.runCommand(new Document("dbStats", 1));
         return ((Number) stats.get("storageSize")).longValue() + ((Number) stats.get("indexSize")).longValue();
     }
