@@ -21,7 +21,7 @@ import ru.pgups.railway.model.Ticket;
 import ru.pgups.railway.repository.TicketRepository;
 
 /**
- * Билеты: одна форма на три типа (наследники Ticket). Тип при создании передаётся
+ * Билеты: одна форма на три типа (наследники Ticket) Тип при создании передаётся
  * GET-параметром type (long | suburban | baggage), при редактировании определяется по самому билету.
  * Для каждого типа есть свой POST-обработчик, чтобы Spring связал поля формы с нужным классом.
  */
@@ -34,7 +34,7 @@ public class TicketController {
 
     private final TicketRepository tickets;
 
-    /** GET /tickets – список билетов. */
+    /** GET /tickets – список билетов */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("title", "Билеты");
@@ -43,7 +43,7 @@ public class TicketController {
         return "tickets/list";
     }
 
-    /** GET /tickets/new?type=long – форма создания билета выбранного типа. */
+    /** GET /tickets/new?type=long – форма создания билета выбранного типа */
     @GetMapping("/new")
     public String createForm(@RequestParam(defaultValue = "long") String type, Model model) {
         Ticket ticket = switch (type) {
@@ -55,7 +55,7 @@ public class TicketController {
         return form(model, ticket, false);
     }
 
-    /** GET /tickets/{id}/edit – форма редактирования (тип определяется по билету). */
+    /** GET /tickets/{id}/edit – форма редактирования (тип определяется по билету) */
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable Long id, Model model) {
         Ticket ticket = find(id);
@@ -63,7 +63,7 @@ public class TicketController {
         return form(model, ticket, true);
     }
 
-    // ---------- добавление ----------
+    // добавление
 
     @PostMapping("/long")
     public String createLong(@ModelAttribute("ticket") LongDistanceTicket ticket, Model model, RedirectAttributes ra) {
@@ -80,7 +80,7 @@ public class TicketController {
         return create(ticket, model, ra);
     }
 
-    // ---------- редактирование ----------
+    // редактирование
 
     @PostMapping("/long/{id}")
     public String updateLong(@PathVariable Long id, @ModelAttribute("ticket") LongDistanceTicket ticket,
@@ -100,9 +100,9 @@ public class TicketController {
         return update(id, ticket, model, ra);
     }
 
-    // ---------- удаление ----------
+    // удаление
 
-    /** POST /tickets/{id}/delete – удаление билета любого типа. */
+    /** POST /tickets/{id}/delete – удаление билета любого типа */
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         tickets.deleteById(id);
@@ -110,7 +110,7 @@ public class TicketController {
         return "redirect:/tickets";
     }
 
-    // ---------- общая логика ----------
+    // общая логика
 
     private String create(Ticket ticket, Model model, RedirectAttributes ra) {
         ticket.setId(null);

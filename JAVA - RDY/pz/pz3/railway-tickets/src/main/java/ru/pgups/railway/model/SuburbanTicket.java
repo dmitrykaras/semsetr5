@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Билет на пригородную электричку. */
+/** Билет на пригородную электричку */
 @Entity
 @Table(name = "suburban_tickets")
 @Getter

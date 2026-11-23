@@ -35,7 +35,7 @@ public class OrderController {
     private final TicketRepository tickets;
     private final OrderService orderService;
 
-    /** GET /orders – список заказов. */
+    /** GET /orders – список заказов */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("title", "Заказы");
@@ -44,14 +44,14 @@ public class OrderController {
         return "orders/list";
     }
 
-    /** GET /orders/new – форма создания. */
+    /** GET /orders/new – форма создания */
     @GetMapping("/new")
     public String createForm(Model model) {
         model.addAttribute("order", new Order());
         return form(model, false, null, null, List.of(), tickets.findFree());
     }
 
-    /** GET /orders/{id}/edit – форма редактирования. */
+    /** GET /orders/{id}/edit – форма редактирования */
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable Long id, Model model) {
         Order order = find(id);
@@ -60,7 +60,7 @@ public class OrderController {
         return form(model, true, id, order.getCard().getId(), selected, tickets.findFreeOrInOrder(id));
     }
 
-    /** POST /orders – добавление. */
+    /** POST /orders – добавление */
     @PostMapping
     public String create(@ModelAttribute("order") Order form,
                          @RequestParam Long cardId,
@@ -76,7 +76,7 @@ public class OrderController {
         return "redirect:/orders";
     }
 
-    /** POST /orders/{id} – сохранение изменений. */
+    /** POST /orders/{id} – сохранение изменений */
     @PostMapping("/{id}")
     public String update(@PathVariable Long id,
                          @ModelAttribute("order") Order form,
@@ -95,7 +95,7 @@ public class OrderController {
         return "redirect:/orders";
     }
 
-    /** POST /orders/{id}/delete – удаление. */
+    /** POST /orders/{id}/delete – удаление */
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         orderService.delete(id);

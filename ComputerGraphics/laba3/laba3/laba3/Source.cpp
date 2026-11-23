@@ -53,17 +53,17 @@ void key_callback(GLFWwindow* window, int key, int scancode, int action, int mod
 }
 
 
-//  Процедурные текстуры
+// Процедурные текстуры
 // Три разные текстуры генерируются в памяти, внешние файлы проекту не нужны.
 
 const int TEX_SIZE = 256;
 
 struct Texture {
-    GLuint id;    // имя текстуры в OpenGL
+    GLuint id; // имя текстуры в OpenGL
     float  scale; // число повторов текстуры на единицу длины
 };
 
-Texture g_tex[3];        // К, Д, А
+Texture g_tex[3]; // К, Д, А
 float   g_texScale = 0.4f; // масштаб наложения текстуры (для каждой буквы свой)
 
 unsigned char byteClamp(float v)
@@ -73,7 +73,7 @@ unsigned char byteClamp(float v)
     return (unsigned char)v;
 }
 
-// Кирпичная кладка: ряды кирпича со смещением через ряд и светлым швом
+// Кирпичная кладка
 std::vector<unsigned char> makeBrick()
 {
     std::vector<unsigned char> px(TEX_SIZE * TEX_SIZE * 3);
@@ -83,8 +83,8 @@ std::vector<unsigned char> makeBrick()
     for (int y = 0; y < TEX_SIZE; ++y) {
         for (int x = 0; x < TEX_SIZE; ++x) {
             int row = y / rowH;
-            int offset = (row % 2) ? colW / 2 : 0;    // смещение рядов
-            int bx = (x + offset) % colW;             // координата внутри кирпича
+            int offset = (row % 2) ? colW / 2 : 0; // смещение рядов
+            int bx = (x + offset) % colW; // координата внутри кирпича
             int by = y % rowH;
             bool isMortar = (bx < mortar) || (by < mortar);
 
@@ -105,7 +105,7 @@ std::vector<unsigned char> makeBrick()
     return px;
 }
 
-// Шахматная плитка: клетки двух близких оттенков с тонкой расшивкой
+// Шахматная плитка
 std::vector<unsigned char> makeChecker()
 {
     std::vector<unsigned char> px(TEX_SIZE * TEX_SIZE * 3);
@@ -132,7 +132,7 @@ std::vector<unsigned char> makeChecker()
     return px;
 }
 
-// Мрамор: тёмно-зелёная основа и светлые прожилки
+// Мрамор
 std::vector<unsigned char> makeMarble()
 {
     std::vector<unsigned char> px(TEX_SIZE * TEX_SIZE * 3);
@@ -165,7 +165,7 @@ void uploadTexture(GLuint id, const std::vector<unsigned char>& px)
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, TEX_SIZE, TEX_SIZE, 0,
         GL_RGB, GL_UNSIGNED_BYTE, px.data());
-    glGenerateMipmap(GL_TEXTURE_2D); // без мип-уровней мелкий рисунок "рябит"
+    glGenerateMipmap(GL_TEXTURE_2D);
 }
 
 void setupTextures()
@@ -194,13 +194,6 @@ const float LH = 3.0f; // высота
 const float LT = 0.45f; // толщина штриха (в плоскости буквы)
 const float LD = 0.60f; // глубина (выдавливание вдоль оси Z)
 
-// Одна плоская грань, разбитая сеткой nu x nv квадратиков.
-// Разбиение нужно, чтобы освещение (считается в вершинах) и туман
-// выглядели плавно, а не "клочьями".
-// p - начальный угол, u и v - рёбра грани, n - нормаль.
-// planar == true  - текстурные координаты берутся из объектных X,Y:
-//                   рисунок непрерывно переходит с бруса на брус, без швов.
-// planar == false - координаты вдоль рёбер грани (боковины и торцы).
 void drawFace(const float p[3], const float u[3], const float v[3],
     const float n[3], int nu, int nv, bool planar)
 {
@@ -432,7 +425,7 @@ void setupFog()
     glEnable(GL_FOG);
     glFogi(GL_FOG_MODE, GL_LINEAR);
     glFogfv(GL_FOG_COLOR, FOG_COLOR);
-    glFogf(GL_FOG_START, 10.0f); // до этого расстояния туман не виден
+    glFogf(GL_FOG_DENSITY, 10.0f); // до этого расстояния туман не виден
     glFogf(GL_FOG_END, 26.0f); // здесь объект полностью "растворяется"
     glHint(GL_FOG_HINT, GL_NICEST);
 }
@@ -443,12 +436,22 @@ void drawFloor()
     glDisable(GL_LIGHTING);
     glDisable(GL_TEXTURE_2D);
     glColor3f(0.16f, 0.20f, 0.28f);
+
+    const float HALF = 40.0f; // половина размера пола
+    const float STEP = 2.0f; // размер одной клетки сетки
+
+    glNormal3f(0.0f, 1.0f, 0.0f);
     glBegin(GL_QUADS);
-    glVertex3f(-60.0f, FLOOR_Y, -60.0f);
-    glVertex3f(60.0f, FLOOR_Y, -60.0f);
-    glVertex3f(60.0f, FLOOR_Y, 60.0f);
-    glVertex3f(-60.0f, FLOOR_Y, 60.0f);
+    for (float x = -HALF; x < HALF; x += STEP) {
+        for (float z = -HALF; z < HALF; z += STEP) {
+            glVertex3f(x, FLOOR_Y, z);
+            glVertex3f(x + STEP, FLOOR_Y, z);
+            glVertex3f(x + STEP, FLOOR_Y, z + STEP);
+            glVertex3f(x, FLOOR_Y, z + STEP);
+        }
+    }
     glEnd();
+
     glEnable(GL_TEXTURE_2D);
     glEnable(GL_LIGHTING);
 }
@@ -494,9 +497,7 @@ void drawLetters(float alpha)
     }
 }
 
-// Отражение: композиция зеркально отображается относительно плоскости пола.
-// Рисуется с включённым смешиванием и без теста глубины, поэтому ложится
-// полупрозрачным слоем поверх пола.
+// Отражение: композиция зеркально отображается относительно плоскости пола
 void drawReflection(const float orient[16])
 {
     glDisable(GL_DEPTH_TEST);
@@ -560,7 +561,6 @@ void rotateOrientation(float angleDeg)
 
 
 // main
-
 int main()
 {
     if (!glfwInit()) return -1;
@@ -621,7 +621,7 @@ int main()
             glfwSetWindowTitle(window, t.c_str());
         }
 
-        //  Отрисовка
+        // Отрисовка
         int fbw, fbh;
         glfwGetFramebufferSize(window, &fbw, &fbh);
         if (fbh == 0) fbh = 1;
@@ -638,14 +638,13 @@ int main()
         double right = top * (double)fbw / (double)fbh;
         glFrustum(-right, right, -top, top, nearZ, farZ);
 
-        // Камера: отодвигаем сцену, чуть приподнимаемся и смотрим немного сверху
+        // Камера
         glMatrixMode(GL_MODELVIEW);
         glLoadIdentity();
         glTranslatef(0.0f, 1.0f, -11.5f);
         glRotatef(10.0f, 1.0f, 0.0f, 0.0f);
 
-        // Источники света и туман задаются до поворота композиции:
-        // они привязаны к миру, а не к буквам
+        // Источники света и туман задаются до поворота композиции
         setupLights();
         setupFog();
 

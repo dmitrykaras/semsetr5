@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Билет дальнего следования. */
+/** Билет дальнего следования */
 @Entity
 @Table(name = "long_distance_tickets")
 @Getter

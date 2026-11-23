@@ -23,7 +23,7 @@ public class PassengerController {
 
     private final PassengerRepository passengers;
 
-    /** GET /passengers – список пассажиров. */
+    /** GET /passengers – список пассажиров */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("title", "Пассажиры");
@@ -32,21 +32,21 @@ public class PassengerController {
         return "passengers/list";
     }
 
-    /** GET /passengers/new – форма создания. */
+    /** GET /passengers/new – форма создания */
     @GetMapping("/new")
     public String createForm(Model model) {
         model.addAttribute("passenger", new Passenger());
         return form(model, false);
     }
 
-    /** GET /passengers/{id}/edit – форма редактирования. */
+    /** GET /passengers/{id}/edit – форма редактирования */
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable Long id, Model model) {
         model.addAttribute("passenger", find(id));
         return form(model, true);
     }
 
-    /** POST /passengers – добавление. */
+    /** POST /passengers – добавление */
     @PostMapping
     public String create(@ModelAttribute("passenger") Passenger passenger,
                          Model model, RedirectAttributes ra) {
@@ -61,7 +61,7 @@ public class PassengerController {
         return "redirect:/passengers";
     }
 
-    /** POST /passengers/{id} – сохранение изменений. */
+    /** POST /passengers/{id} – сохранение изменений */
     @PostMapping("/{id}")
     public String update(@PathVariable Long id,
                          @ModelAttribute("passenger") Passenger form,
@@ -81,7 +81,7 @@ public class PassengerController {
         return "redirect:/passengers";
     }
 
-    /** POST /passengers/{id}/delete – удаление. */
+    /** POST /passengers/{id}/delete – удаление */
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id, RedirectAttributes ra) {
         try {

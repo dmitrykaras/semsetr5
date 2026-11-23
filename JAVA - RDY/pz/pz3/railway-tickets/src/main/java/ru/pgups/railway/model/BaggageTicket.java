@@ -7,7 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Багажная квитанция. */
+/** Багажная квитанция */
 @Entity
 @Table(name = "baggage_tickets")
 @Getter

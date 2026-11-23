@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Базовый класс билета. Иерархия отображается стратегией JOINED:
+ * Базовый класс билета Иерархия отображается стратегией JOINED:
  * общие поля хранятся в таблице tickets, поля наследников – в своих таблицах.
  */
 @Entity
@@ -38,7 +38,7 @@ public abstract class Ticket {
     @Column(nullable = false)
     private Double price;
 
-    /** Заказ, в который входит билет (null – билет ещё не оформлен в заказ). */
+    /** Заказ, в который входит билет (null – билет ещё не оформлен в заказ) */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id")
     private Order ticketOrder;
@@ -48,13 +48,13 @@ public abstract class Ticket {
         this.price = price;
     }
 
-    /** Описание специфичных данных билета (реализуют наследники). */
+    /** Описание специфичных данных билета (реализуют наследники) */
     public abstract String getDescription();
 
-    /** Код типа билета: long, suburban или baggage. */
+    /** Код типа билета: long, suburban или baggage */
     public abstract String getType();
 
-    /** Название типа билета для отображения. */
+    /** Название типа билета для отображения */
     public abstract String getTypeTitle();
 
     @Override

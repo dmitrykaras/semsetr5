@@ -15,7 +15,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
-/** Карта пассажира: пассажир как участник отношений с перевозчиком. */
+/** Карта пассажира: пассажир как участник отношений с перевозчиком */
 @Entity
 @Table(name = "passenger_cards")
 @Getter
@@ -30,7 +30,7 @@ public class PassengerCard {
     @Column(name = "card_number", nullable = false, unique = true)
     private String cardNumber;
 
-    /** Например: "Студент", "Пенсионер", "Взрослый". */
+    /** Например: "Студент", "Пенсионер", "Взрослый" */
     @Column(nullable = false)
     private String category;
 

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Сервис заказов. Сохранение заказа и привязка билетов выполняются в одной транзакции,
+ * Сервис заказов Сохранение заказа и привязка билетов выполняются в одной транзакции,
  * поэтому либо применяются все изменения, либо ни одного.
  */
 @Service
@@ -25,7 +25,7 @@ public class OrderService {
     private final PassengerCardRepository cards;
     private final TicketRepository tickets;
 
-    /** Создаёт заказ (id == null) или изменяет существующий. */
+    /** Создаёт заказ (id == null) или изменяет существующий */
     @Transactional
     public void save(Long id, String orderNumber, Long cardId, List<Long> ticketIds) {
         PassengerCard card = cards.findById(cardId)
@@ -50,7 +50,7 @@ public class OrderService {
         }
     }
 
-    /** Удаляет заказ, освобождая его билеты. */
+    /** Удаляет заказ, освобождая его билеты */
     @Transactional
     public void delete(Long id) {
         orders.findById(id).ifPresent(order -> {

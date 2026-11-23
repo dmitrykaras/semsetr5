@@ -27,7 +27,7 @@ public class PassengerCardController {
     private final PassengerCardRepository cards;
     private final PassengerRepository passengers;
 
-    /** GET /cards – список карт. */
+    /** GET /cards – список карт */
     @GetMapping
     public String list(Model model) {
         model.addAttribute("title", "Карты пассажиров");
@@ -36,7 +36,7 @@ public class PassengerCardController {
         return "cards/list";
     }
 
-    /** GET /cards/new – форма создания. */
+    /** GET /cards/new – форма создания */
     @GetMapping("/new")
     public String createForm(Model model) {
         model.addAttribute("card", new PassengerCard());
