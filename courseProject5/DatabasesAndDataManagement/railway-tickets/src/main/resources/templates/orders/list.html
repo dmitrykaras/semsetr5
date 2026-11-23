@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="page-head">
+        <h1>Заказы</h1>
+        <a class="btn btn-primary" th:href="@{/orders/new}">+ Создать заказ</a>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Номер заказа</th>
+            <th>Карта / пассажир</th>
+            <th>Билетов</th>
+            <th>Сумма, руб.</th>
+            <th>Со скидкой, руб.</th>
+            <th class="actions">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.orderNumber}">ORD-001</td>
+            <td th:text="${o.card.cardNumber + ' / ' + o.card.passenger.fullName}">C-0001 / Иванов Иван</td>
+            <td th:text="${#lists.size(o.tickets)}">2</td>
+            <td class="num" th:text="${#numbers.formatDecimal(o.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')}">0,00</td>
+            <td class="num" th:text="${#numbers.formatDecimal(o.totalWithDiscount, 1, 'WHITESPACE', 2, 'COMMA')}">0,00</td>
+            <td class="actions">
+                <a class="btn btn-small" th:href="@{/orders/{id}/edit(id=${o.id})}">Изменить</a>
+                <form class="inline-form" method="post" th:action="@{/orders/{id}/delete(id=${o.id})}"
+                      onsubmit="return confirm('Удалить заказ? Его билеты станут свободными.');">
+                    <button type="submit" class="btn btn-small btn-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        <tr class="empty-row" th:if="${#lists.isEmpty(orders)}">
+            <td colspan="6">Заказов пока нет</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav}"></header>
+<main class="container">
+    <div th:replace="~{fragments/layout :: messages}"></div>
+    <div class="page-head">
+        <h1>Билеты</h1>
+        <div>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='long')}">+ Дальнего следования</a>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='suburban')}">+ Пригородный</a>
+            <a class="btn btn-primary" th:href="@{/tickets/new(type='baggage')}">+ Багажная квитанция</a>
+        </div>
+    </div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>№ билета</th>
+            <th>Тип</th>
+            <th>Описание</th>
+            <th>Цена, руб.</th>
+            <th>Заказ</th>
+            <th class="actions">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tickets}">
+            <td th:text="${t.ticketNumber}">1001</td>
+            <td th:text="${t.typeTitle}">Дальнего следования</td>
+            <td th:text="${t.description}">Поезд 016А, вагон 7, место 23</td>
+            <td class="num" th:text="${#numbers.formatDecimal(t.price, 1, 'WHITESPACE', 2, 'COMMA')}">3 200,00</td>
+            <td th:text="${t.ticketOrder != null} ? ${t.ticketOrder.orderNumber} : '—'">—</td>
+            <td class="actions">
+                <a class="btn btn-small" th:href="@{/tickets/{id}/edit(id=${t.id})}">Изменить</a>
+                <form class="inline-form" method="post" th:action="@{/tickets/{id}/delete(id=${t.id})}"
+                      onsubmit="return confirm('Удалить билет?');">
+                    <button type="submit" class="btn btn-small btn-danger">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        <tr class="empty-row" th:if="${#lists.isEmpty(tickets)}">
+            <td colspan="6">Билетов пока нет</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

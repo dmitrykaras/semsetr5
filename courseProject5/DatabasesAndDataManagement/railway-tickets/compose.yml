@@ -1,0 +1,36 @@
+# Обе СУБД получают одинаковые ресурсы, чтобы сравнение было честным.
+# Для замеров запускайте ОДНУ БД за раз:
+#   docker compose up -d db      (PostgreSQL)
+#   docker compose up -d mongo   (MongoDB)
+services:
+  db:
+    image: postgres:16
+    container_name: railway-db
+    environment:
+      POSTGRES_DB: railway
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    # кэш данных 1 ГБ - столько же, сколько у MongoDB (см. ниже)
+    command: ["postgres", "-c", "shared_buffers=1GB", "-c", "effective_cache_size=2GB"]
+    ports:
+      - "5434:5432"
+    volumes:
+      - railway-data:/var/lib/postgresql/data
+    cpus: 2
+    mem_limit: 3g
+
+  mongo:
+    image: mongo:7
+    container_name: railway-mongo
+    # кэш WiredTiger 1 ГБ - столько же, сколько shared_buffers у PostgreSQL
+    command: ["mongod", "--wiredTigerCacheSizeGB", "1"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - railway-mongo-data:/data/db
+    cpus: 2
+    mem_limit: 3g
+
+volumes:
+  railway-data:
+  railway-mongo-data:
