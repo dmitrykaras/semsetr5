@@ -16,7 +16,7 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Заказ: номер, карта пассажира и список билетов. */
+/** Заказ: номер, карта пассажира и список билетов */
 @Entity
 @Table(name = "orders")
 @Getter
@@ -35,7 +35,7 @@ public class Order {
     @JoinColumn(name = "card_id")
     private PassengerCard card;
 
-    /** Обратная сторона связи: внешний ключ order_id хранится в таблице билетов. */
+    /** Обратная сторона связи: внешний ключ order_id хранится в таблице билетов */
     @OneToMany(mappedBy = "ticketOrder")
     private List<Ticket> tickets = new ArrayList<>();
 

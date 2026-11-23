@@ -13,7 +13,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
-/** Пассажир как личность. */
+/** Пассажир как личность */
 @Entity
 @Table(name = "passengers")
 @Getter
@@ -43,6 +43,6 @@ public class Passenger {
 
     @Override
     public String toString() {
-        return fullName + " (д.р. " + birthDate + ", паспорт " + passportNumber + ")";
+        return fullName + " (д.р " + birthDate + ", паспорт " + passportNumber + ")";
     }
 }
