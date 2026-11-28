@@ -1,10 +1,11 @@
 # ============================================================================
-# Лабораторная работа №5
+# Практическая работа №5
 # Тема: «Обработка больших данных в системе R»
 # Набор данных: nycflights13::flights (рейсы из Нью-Йорка, 2013 г.)
 #
 # Установка необходимых пакетов (выполняется один раз):
-# install.packages(c("dplyr", "tidyr", "ggplot2", "nycflights13", "scales"))
+# install.packages(c("dplyr", "tidyr", "ggplot2", "nycflights13", "scales"),
+#                  type = "binary")
 # ============================================================================
 
 suppressPackageStartupMessages({
@@ -15,6 +16,15 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
+# При запуске из командной строки (Rscript lab5.R) рабочей папкой делается
+# папка самого скрипта, чтобы папка results/ всегда создавалась рядом с ним.
+if (!interactive()) {
+  .args <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
+  if (length(.args) == 1L) {
+    setwd(dirname(normalizePath(sub("^--file=", "", .args))))
+  }
+}
+
 set.seed(123)
 dir.create("results", showWarnings = FALSE)
 
@@ -22,7 +32,7 @@ out_con <- file("results/r_output.txt", open = "wt", encoding = "UTF-8")
 sink(out_con, split = TRUE)
 
 cat("====================================================================\n")
-cat("  ЛАБОРАТОРНАЯ РАБОТА №5. ОБРАБОТКА БОЛЬШИХ ДАННЫХ В СИСТЕМЕ R\n")
+cat("  ПРАКТИЧЕСКАЯ РАБОТА №5. ОБРАБОТКА БОЛЬШИХ ДАННЫХ В СИСТЕМЕ R\n")
 cat("  Набор данных: nycflights13::flights\n")
 cat("====================================================================\n\n")
 
@@ -86,7 +96,7 @@ print(summary(speed_check$speed_mph))
 cat("  рейсов со скоростью < 100 миль/ч: ", sum(speed_check$speed_mph < 100), "\n", sep = "")
 cat("  рейсов со скоростью > 600 миль/ч: ", sum(speed_check$speed_mph > 600), "\n", sep = "")
 cat("  доля аномалий по скорости, %: ",
-    round(100 * mean(speed_check$speed_mph < 100 | speed_check$speed_mph > 600), 2), "\n", sep = "")
+    round(100 * mean(speed_check$speed_mph < 100 | speed_check$speed_mph > 600), 3), "\n", sep = "")
 
 # ----------------------------------------------------------------------------
 # 3. ПРЕДВАРИТЕЛЬНАЯ ОБРАБОТКА ДАННЫХ
@@ -186,6 +196,10 @@ write.csv(by_origin_month, "results/tab_origin_month.csv",
 
 # 4.5. Топ-10 направлений по числу рейсов
 cat("\n4.5. Топ-10 направлений по числу рейсов\n")
+city_ru <- c(ATL = "Атланта", ORD = "Чикаго", LAX = "Лос-Анджелес",
+             BOS = "Бостон", MCO = "Орландо", CLT = "Шарлотт",
+             SFO = "Сан-Франциско", FLL = "Форт-Лодердейл", MIA = "Майами",
+             DCA = "Вашингтон")
 top_dest <- flights_clean |>
   group_by(dest) |>
   summarise(
@@ -198,7 +212,8 @@ top_dest <- flights_clean |>
   arrange(desc(Рейсов)) |>
   head(10) |>
   left_join(airports |> select(faa, Аэропорт = name), by = c("dest" = "faa")) |>
-  relocate(Аэропорт, .after = dest)
+  mutate(Город = unname(city_ru[as.character(dest)])) |>
+  relocate(Аэропорт, Город, .after = dest)
 print(top_dest, n = 10)
 write.csv(top_dest, "results/tab_top_dest.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
