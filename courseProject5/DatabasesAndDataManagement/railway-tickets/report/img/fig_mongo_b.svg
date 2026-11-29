@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="790" viewBox="0 0 1170 790">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,4.5 L0,9 z" fill="#333"/></marker></defs>
+<rect width="1170" height="790" fill="#ffffff"/>
+<text x="585.0" y="44" font-family="Times New Roman" font-size="32" text-anchor="middle" fill="#111" font-weight="bold">Схема B: вложенная модель MongoDB</text>
+<rect x="30" y="80" width="760" height="690" rx="8" fill="#eaf4ea" stroke="#333" stroke-width="2.5"/>
+<text x="410" y="122" font-family="Times New Roman" font-size="27" text-anchor="middle" fill="#111" font-weight="bold">orders_embedded — один документ на заказ</text>
+<text x="55" y="165" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">_id: Long,  orderNumber: String (UQ)</text>
+<rect x="60" y="190" width="700" height="150" rx="8" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="80" y="226" font-family="Times New Roman" font-size="25" text-anchor="start" fill="#111" font-weight="bold">card: { вложенный документ }</text>
+<text x="80" y="262" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">cardId, cardNumber, category,</text>
+<text x="80" y="294" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">discountPercent — снимок карты</text>
+<rect x="60" y="370" width="700" height="370" rx="8" fill="#ffffff" stroke="#333" stroke-width="2.5"/>
+<text x="80" y="406" font-family="Times New Roman" font-size="25" text-anchor="start" fill="#111" font-weight="bold">tickets: [ массив документов ]</text>
+<text x="80" y="442" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">общие: id, ticketNumber, price, type</text>
+<text x="80" y="476" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">long: trainNumber, carNumber, seatNumber</text>
+<text x="80" y="510" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">suburban: zone, validDays</text>
+<text x="80" y="544" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">baggage: weightKg</text>
+<text x="80" y="594" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111" font-style="italic">Индексы: orderNumber (UQ), card.cardId,</text>
+<text x="80" y="626" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111" font-style="italic">tickets.trainNumber</text>
+<text x="80" y="676" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">Весь заказ читается одним запросом:</text>
+<text x="80" y="708" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">соединений и $lookup нет.</text>
+<rect x="820" y="160" width="320" height="220" rx="6" fill="#fff8e1" stroke="#333" stroke-width="2"/>
+<text x="834" y="192" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">Плюсы:</text>
+<text x="834" y="220" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">• чтение одним запросом</text>
+<text x="834" y="248" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">• меньше обращений к БД</text>
+<text x="834" y="276" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">• компактнее на диске</text>
+<text x="834" y="304" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">Минусы:</text>
+<text x="834" y="332" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">• дублирование карты</text>
+<text x="834" y="360" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">• аномалии при изменении</text>
+</svg>

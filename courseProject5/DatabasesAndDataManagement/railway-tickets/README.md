@@ -39,8 +39,26 @@ docker compose up -d mongo      # MongoDB на localhost:27018
 --db=postgres|mongo          какая СУБД (mongo прогоняет схемы A и B)
 --scales=1000,10000,100000   число заказов на каждом шаге
 --durability=strict|relaxed  strict (по умолчанию): запись подтверждается после фиксации на диск в обеих СУБД
+--scenarios=a,b,c            только указанные сценарии (загрузка и размер выполняются всегда)
 --out=bench-results.csv      файл результатов (дописывается)
+--suite=true                 серийный режим: повторы, strict/relaxed, сам переключает контейнеры
+--repeats=3                  число повторов в серийном режиме
+--durabilities=strict,relaxed режимы фиксации в серийном режиме
 ```
+
+Серийный режим запускает `docker compose stop/up` для нужного контейнера, чередует порядок
+СУБД от повтора к повтору и пишет номер повтора в столбец `run`.
 
 PostgreSQL: схема `bench` в базе `railway`; MongoDB: базы `railway_bench_a` и `railway_bench_b`.
 Данные приложения бенчмарк не трогает.
+
+### Результаты курсовой работы
+
+```
+bench-suite.csv   3 повтора x strict/relaxed x 1 тыс./10 тыс./100 тыс. заказов
+bench-1m.csv      1 млн заказов, strict и relaxed
+analysis/         analyze.py -> summary.csv/summary.md (медианы и разброс), checks.txt
+report/           diagrams.py, charts.py, build.py — сборка отчёта .docx
+run-bench.ps1     запуск без IntelliJ: -Mode suite | -Mode 1m
+```
+

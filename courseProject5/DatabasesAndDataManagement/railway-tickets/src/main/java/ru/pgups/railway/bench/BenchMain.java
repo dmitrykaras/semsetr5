@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -25,15 +26,23 @@ import java.util.SplittableRandom;
  *   --durability=strict|relaxed  strict: фиксация на диск при каждой записи в обеих СУБД (по умолчанию)
  *   --out=bench-results.csv      файл результатов (дописывается)
  *   --scenarios=a,b,c            только указанные сценарии (загрузка и размер выполняются всегда)
+ *   --suite=true                 серия прогонов целиком: --repeats=3 --durabilities=strict,relaxed
+ *                                (сам переключает контейнеры docker compose, пишет в bench-suite.csv)
  *   --seed=42
  */
 public final class BenchMain {
+
+    /** Метка прогона (r1, r2, ... в режиме suite) - попадает в последний столбец CSV */
+    private static String runId = "manual";
+
+    private record Config(long seed, Path out, String pgUrl, String mongoUri) {
+    }
 
     /** null = все сценарии */
     private static Set<String> enabled = null;
 
     private static final String HEADER =
-            "db,variant,durability,scale,scenario,ops,total_ms,mean_ms,p50_ms,p95_ms,p99_ms,max_ms,value";
+            "db,variant,durability,scale,scenario,ops,total_ms,mean_ms,p50_ms,p95_ms,p99_ms,max_ms,value,run";
 
     private record Stats(int ops, double totalMs, double mean, double p50, double p95, double p99,
                          double max, double value) {
@@ -68,43 +77,100 @@ public final class BenchMain {
 
     public static void main(String[] args) throws Exception {
         Map<String, String> a = parse(args);
-        String dbKind = a.getOrDefault("db", "postgres");
         List<Long> scales = Arrays.stream(a.getOrDefault("scales", "1000,10000,100000").split(","))
                 .map(String::trim).map(Long::parseLong).toList();
-        String durability = a.getOrDefault("durability", "strict");
-        boolean strict = !durability.equals("relaxed");
-        long seed = Long.parseLong(a.getOrDefault("seed", "42"));
+        boolean suite = Boolean.parseBoolean(a.getOrDefault("suite", "false"));
+        Path out = Path.of(a.getOrDefault("out", suite ? "bench-suite.csv" : "bench-results.csv"));
         if (a.containsKey("scenarios")) {
             enabled = Set.of(a.get("scenarios").split(","));
         }
-        Path out = Path.of(a.getOrDefault("out", "bench-results.csv"));
-        String pgUrl = a.getOrDefault("pg-url", "jdbc:postgresql://localhost:5434/railway?reWriteBatchedInserts=true");
-        String mongoUri = a.getOrDefault("mongo-uri", "mongodb://localhost:27018");
+        Config cfg = new Config(
+                Long.parseLong(a.getOrDefault("seed", "42")), out,
+                a.getOrDefault("pg-url", "jdbc:postgresql://localhost:5434/railway?reWriteBatchedInserts=true"),
+                a.getOrDefault("mongo-uri", "mongodb://localhost:27018"));
 
         if (!Files.exists(out)) {
             Files.writeString(out, HEADER + System.lineSeparator(), StandardCharsets.UTF_8);
         }
-        System.out.printf("СУБД=%s, масштабы=%s, durability=%s, seed=%d, результаты -> %s%n",
-                dbKind, scales, durability, seed, out.toAbsolutePath());
 
+        if (suite) {
+            // Автоматический серийный прогон: повторы x режимы записи x СУБД.
+            // Порядок СУБД чередуется от повтора к повтору, чтобы не было систематического смещения.
+            int repeats = Integer.parseInt(a.getOrDefault("repeats", "3"));
+            List<String> durabilities = Arrays.asList(a.getOrDefault("durabilities", "strict,relaxed").split(","));
+            for (int r = 1; r <= repeats; r++) {
+                List<String> order = (r % 2 == 1) ? List.of("postgres", "mongo") : List.of("mongo", "postgres");
+                for (String durability : durabilities) {
+                    for (String db : order) {
+                        System.out.printf("%n##### повтор %d из %d, durability=%s, СУБД=%s #####%n",
+                                r, repeats, durability, db);
+                        startOnly(db);
+                        runOne(db, scales, durability, "r" + r, cfg);
+                    }
+                }
+            }
+        } else {
+            runOne(a.getOrDefault("db", "postgres"), scales, a.getOrDefault("durability", "strict"),
+                    a.getOrDefault("run", "manual"), cfg);
+        }
+        System.out.println("Готово. Результаты: " + out.toAbsolutePath());
+    }
+
+    private static void runOne(String dbKind, List<Long> scales, String durability, String run, Config cfg)
+            throws Exception {
+        runId = run;
+        boolean strict = !durability.equals("relaxed");
+        System.out.printf("СУБД=%s, масштабы=%s, durability=%s, seed=%d, run=%s, результаты -> %s%n",
+                dbKind, scales, durability, cfg.seed(), run, cfg.out().toAbsolutePath());
         for (long scale : scales) {
-            DataGenerator gen = new DataGenerator(seed, scale);
+            DataGenerator gen = new DataGenerator(cfg.seed(), scale);
             List<Store> stores = new ArrayList<>();
             if (dbKind.equals("postgres")) {
-                stores.add(new PostgresStore(pgUrl, "postgres", "postgres", strict));
+                stores.add(connectPostgres(cfg, strict));
             } else if (dbKind.equals("mongo")) {
-                stores.add(new MongoStore(mongoUri, "railway_bench_a", false, strict));
-                stores.add(new MongoStore(mongoUri, "railway_bench_b", true, strict));
+                stores.add(new MongoStore(cfg.mongoUri(), "railway_bench_a", false, strict));
+                stores.add(new MongoStore(cfg.mongoUri(), "railway_bench_b", true, strict));
             } else {
                 throw new IllegalArgumentException("--db должен быть postgres или mongo");
             }
             for (Store store : stores) {
                 try (store) {
-                    runScale(store, gen, scale, durability, out);
+                    runScale(store, gen, scale, durability, cfg.out());
                 }
             }
         }
-        System.out.println("Готово. Результаты: " + out.toAbsolutePath());
+    }
+
+    private static Store connectPostgres(Config cfg, boolean strict) throws Exception {
+        SQLException last = null;
+        for (int i = 0; i < 30; i++) {
+            try {
+                return new PostgresStore(cfg.pgUrl(), "postgres", "postgres", strict);
+            } catch (SQLException e) {
+                last = e;
+                Thread.sleep(2000);
+            }
+        }
+        throw last;
+    }
+
+    /** Оставляет запущенной только нужную БД (вторую останавливает) и даёт ей время «успокоиться» */
+    private static void startOnly(String db) throws Exception {
+        String keep = db.equals("postgres") ? "db" : "mongo";
+        String drop = db.equals("postgres") ? "mongo" : "db";
+        docker("compose", "stop", drop);
+        docker("compose", "up", "-d", keep);
+        Thread.sleep(30_000);
+    }
+
+    private static void docker(String... args) throws Exception {
+        List<String> cmd = new ArrayList<>();
+        cmd.add("docker");
+        cmd.addAll(Arrays.asList(args));
+        int rc = new ProcessBuilder(cmd).inheritIO().start().waitFor();
+        if (rc != 0) {
+            throw new IllegalStateException("docker " + String.join(" ", args) + " завершился с кодом " + rc);
+        }
     }
 
     private static void runScale(Store store, DataGenerator gen, long scale, String durability, Path out)
@@ -205,7 +271,7 @@ public final class BenchMain {
             throws IOException {
         String line = String.join(",", s.db(), s.variant(), durability, Long.toString(scale), scenario,
                 Integer.toString(st.ops()), f(st.totalMs()), f(st.mean()), f(st.p50()), f(st.p95()),
-                f(st.p99()), f(st.max()), f(st.value()));
+                f(st.p99()), f(st.max()), f(st.value()), runId);
         Files.writeString(out, line + System.lineSeparator(), StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         System.out.printf(Locale.ROOT, "  %-20s ops=%-6d mean=%s мс  p95=%s мс  value=%s%n",

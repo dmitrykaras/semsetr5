@@ -1,0 +1,29 @@
+Проверка идентичности данных (значение value по сценариям)
+
+--- 1 000 заказов ---
+  order_full             PostgreSQL=[2.949]  MongoDB A=[2.949]  MongoDB B=[2.949]
+  aggregation_revenue    PostgreSQL=[506378200.0]  MongoDB A=[506378200.0]  MongoDB B=[506378200.0]
+  tickets_by_train       PostgreSQL=[88.273]  MongoDB A=[88.273]  MongoDB B=[85.074]
+  orders_of_card         PostgreSQL=[1.988]  MongoDB A=[1.988]  MongoDB B=[1.988]
+
+--- 10 000 заказов ---
+  order_full             PostgreSQL=[3.023]  MongoDB A=[3.023]  MongoDB B=[3.023]
+  aggregation_revenue    PostgreSQL=[5417626100.0]  MongoDB A=[5417626100.0]  MongoDB B=[5417626100.0]
+  tickets_by_train       PostgreSQL=[361.369]  MongoDB A=[361.369]  MongoDB B=[355.361]
+  orders_of_card         PostgreSQL=[2.032]  MongoDB A=[2.032]  MongoDB B=[2.032]
+
+--- 100 000 заказов ---
+  order_full             PostgreSQL=[3.005]  MongoDB A=[3.005]  MongoDB B=[3.005]
+  aggregation_revenue    PostgreSQL=[53551687950.0]  MongoDB A=[53551687950.0]  MongoDB B=[53551687950.0]
+  tickets_by_train       PostgreSQL=[359.56]  MongoDB A=[359.56]  MongoDB B=[358.986]
+  orders_of_card         PostgreSQL=[1.979]  MongoDB A=[1.979]  MongoDB B=[1.979]
+
+--- 1 000 000 заказов ---
+  order_full             PostgreSQL=[3.0]  MongoDB A=[3.0]  MongoDB B=[3.0]
+  aggregation_revenue    PostgreSQL=[534715680150.0]  MongoDB A=[534715680150.0]  MongoDB B=[534715680150.0]
+  tickets_by_train       PostgreSQL=[359.494]  MongoDB A=[359.494]  MongoDB B=[359.444]
+  orders_of_card         PostgreSQL=[2.013]  MongoDB A=[2.013]  MongoDB B=[2.013]
+
+
+Строк в исходных CSV: 480
+Прогоны: r1, r2, r3

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="780" viewBox="0 0 1340 780">
+<rect width="1340" height="780" fill="#fff"/>
+<line x1="155" y1="630.0" x2="1270" y2="630.0" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="639.0" font-family="Times New Roman" font-size="26" text-anchor="end">0</text>
+<line x1="155" y1="499.9" x2="1270" y2="499.9" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="508.9" font-family="Times New Roman" font-size="26" text-anchor="end">2,5</text>
+<line x1="155" y1="369.8" x2="1270" y2="369.8" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="378.8" font-family="Times New Roman" font-size="26" text-anchor="end">5</text>
+<line x1="155" y1="239.8" x2="1270" y2="239.8" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="248.8" font-family="Times New Roman" font-size="26" text-anchor="end">7,5</text>
+<line x1="155" y1="109.7" x2="1270" y2="109.7" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="118.7" font-family="Times New Roman" font-size="26" text-anchor="end">10</text>
+<line x1="155" y1="56" x2="155" y2="630" stroke="#333" stroke-width="2.5"/>
+<line x1="155" y1="630" x2="1270" y2="630" stroke="#333" stroke-width="2.5"/>
+<rect x="238.6" y="276.5" width="127.1" height="353.5" fill="#1f4e79"/>
+<text x="303.7" y="266.5" font-family="Times New Roman" font-size="24" text-anchor="middle">6,79</text>
+<rect x="368.7" y="135.2" width="127.1" height="494.8" fill="#c00000"/>
+<text x="433.8" y="125.2" font-family="Times New Roman" font-size="24" text-anchor="middle">9,51</text>
+<rect x="498.8" y="358.8" width="127.1" height="271.2" fill="#2e7d32"/>
+<text x="563.8" y="348.8" font-family="Times New Roman" font-size="24" text-anchor="middle">5,21</text>
+<text x="433.8" y="674" font-family="Times New Roman" font-size="26" text-anchor="middle">strict</text>
+<rect x="796.1" y="495.7" width="127.1" height="134.3" fill="#1f4e79"/>
+<text x="861.2" y="485.7" font-family="Times New Roman" font-size="24" text-anchor="middle">2,58</text>
+<rect x="926.2" y="554.2" width="127.1" height="75.8" fill="#c00000"/>
+<text x="991.2" y="544.2" font-family="Times New Roman" font-size="24" text-anchor="middle">1,46</text>
+<rect x="1056.3" y="589.1" width="127.1" height="40.9" fill="#2e7d32"/>
+<text x="1121.3" y="579.1" font-family="Times New Roman" font-size="24" text-anchor="middle">0,786</text>
+<text x="991.2" y="674" font-family="Times New Roman" font-size="26" text-anchor="middle">relaxed</text>
+<text x="40" y="343.0" font-family="Times New Roman" font-size="28" text-anchor="middle" transform="rotate(-90 40 343.0)">Время, мс</text>
+<rect x="155" y="722" width="26" height="26" fill="#1f4e79"/>
+<text x="191" y="743" font-family="Times New Roman" font-size="26">PostgreSQL</text>
+<rect x="455" y="722" width="26" height="26" fill="#c00000"/>
+<text x="491" y="743" font-family="Times New Roman" font-size="26">MongoDB A</text>
+<rect x="755" y="722" width="26" height="26" fill="#2e7d32"/>
+<text x="791" y="743" font-family="Times New Roman" font-size="26">MongoDB B</text>
+</svg>

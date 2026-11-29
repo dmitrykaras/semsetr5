@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="800" viewBox="0 0 1170 800">
+<defs><marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L9,4.5 L0,9 z" fill="#333"/></marker></defs>
+<rect width="1170" height="800" fill="#ffffff"/>
+<text x="585.0" y="44" font-family="Times New Roman" font-size="32" text-anchor="middle" fill="#111" font-weight="bold">Схема A: ссылочная модель MongoDB</text>
+<rect x="30" y="80" width="330" height="150" rx="8" fill="#fdeeee" stroke="#333" stroke-width="2.5"/>
+<rect x="30" y="80" width="330" height="50" rx="8" fill="#f6dcdc" stroke="#333" stroke-width="2.5"/>
+<text x="195.0" y="114" font-family="Times New Roman" font-size="27" text-anchor="middle" fill="#111" font-weight="bold">passengers</text>
+<text x="44" y="152" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">_id: Long</text>
+<text x="44" y="182" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">fullName: String</text>
+<text x="44" y="212" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">passportNumber: UQ</text>
+<rect x="30" y="300" width="390" height="180" rx="8" fill="#fdeeee" stroke="#333" stroke-width="2.5"/>
+<rect x="30" y="300" width="390" height="50" rx="8" fill="#f6dcdc" stroke="#333" stroke-width="2.5"/>
+<text x="225.0" y="334" font-family="Times New Roman" font-size="27" text-anchor="middle" fill="#111" font-weight="bold">passenger_cards</text>
+<text x="44" y="372" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">_id: Long</text>
+<text x="44" y="402" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">cardNumber: UQ</text>
+<text x="44" y="432" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">passengerId: Long</text>
+<text x="44" y="462" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">discountPercent: Double</text>
+<rect x="520" y="300" width="330" height="150" rx="8" fill="#fdeeee" stroke="#333" stroke-width="2.5"/>
+<rect x="520" y="300" width="330" height="50" rx="8" fill="#f6dcdc" stroke="#333" stroke-width="2.5"/>
+<text x="685.0" y="334" font-family="Times New Roman" font-size="27" text-anchor="middle" fill="#111" font-weight="bold">orders</text>
+<text x="534" y="372" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">_id: Long</text>
+<text x="534" y="402" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">orderNumber: UQ</text>
+<text x="534" y="432" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">cardId: Long</text>
+<rect x="430" y="570" width="700" height="190" rx="8" fill="#fdeeee" stroke="#333" stroke-width="2.5"/>
+<rect x="430" y="570" width="700" height="50" rx="8" fill="#f6dcdc" stroke="#333" stroke-width="2.5"/>
+<text x="780" y="604" font-family="Times New Roman" font-size="27" text-anchor="middle" fill="#111" font-weight="bold">tickets  (type: long | suburban | baggage)</text>
+<text x="448" y="650" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">общие: _id, ticketNumber (UQ), price, type, orderId</text>
+<text x="448" y="682" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">long: trainNumber, carNumber, seatNumber</text>
+<text x="448" y="714" font-family="Times New Roman" font-size="23" text-anchor="start" fill="#111">suburban: zone, validDays;   baggage: weightKg</text>
+<line x1="195" y1="260" x2="195" y2="300" stroke="#333" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="205" y="286" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111">1 : N</text>
+<line x1="420" y1="400" x2="520" y2="380" stroke="#333" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="440" y="378" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111">1 : N</text>
+<line x1="685" y1="466" x2="685" y2="570" stroke="#333" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="695" y="520" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111">1 : N</text>
+<rect x="30" y="570" width="360" height="136" rx="6" fill="#fff8e1" stroke="#333" stroke-width="2"/>
+<text x="44" y="602" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">Связи — по идентификаторам,</text>
+<text x="44" y="630" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">как в реляционной модели.</text>
+<text x="44" y="658" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">Чтение заказа требует</text>
+<text x="44" y="686" font-family="Times New Roman" font-size="21" text-anchor="start" fill="#111" font-style="italic">$lookup по cardId и orderId.</text>
+</svg>

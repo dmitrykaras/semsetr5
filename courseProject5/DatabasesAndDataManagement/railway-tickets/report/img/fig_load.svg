@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="800" viewBox="0 0 1340 800">
+<rect width="1340" height="800" fill="#fff"/>
+<line x1="155" y1="675.0" x2="1040" y2="675.0" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="684.0" font-family="Times New Roman" font-size="26" text-anchor="end">0</text>
+<line x1="155" y1="447.3" x2="1040" y2="447.3" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="456.3" font-family="Times New Roman" font-size="26" text-anchor="end">10 000</text>
+<line x1="155" y1="219.7" x2="1040" y2="219.7" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="141" y="228.7" font-family="Times New Roman" font-size="26" text-anchor="end">20 000</text>
+<line x1="155" y1="56" x2="155" y2="675" stroke="#333" stroke-width="2.5"/>
+<line x1="155" y1="675" x2="1040" y2="675" stroke="#333" stroke-width="2.5"/>
+<line x1="155.0" y1="675" x2="155.0" y2="683" stroke="#333" stroke-width="2"/>
+<text x="155.0" y="715" font-family="Times New Roman" font-size="26" text-anchor="middle">1 тыс.</text>
+<line x1="450.0" y1="675" x2="450.0" y2="683" stroke="#333" stroke-width="2"/>
+<text x="450.0" y="715" font-family="Times New Roman" font-size="26" text-anchor="middle">10 тыс.</text>
+<line x1="745.0" y1="675" x2="745.0" y2="683" stroke="#333" stroke-width="2"/>
+<text x="745.0" y="715" font-family="Times New Roman" font-size="26" text-anchor="middle">100 тыс.</text>
+<line x1="1040.0" y1="675" x2="1040.0" y2="683" stroke="#333" stroke-width="2"/>
+<text x="1040.0" y="715" font-family="Times New Roman" font-size="26" text-anchor="middle">1 млн</text>
+<text x="597.5" y="778" font-family="Times New Roman" font-size="28" text-anchor="middle">Число заказов</text>
+<text x="40" y="365.5" font-family="Times New Roman" font-size="28" text-anchor="middle" transform="rotate(-90 40 365.5)">Заказов в секунду</text>
+<polyline points="155.0,423.2 450.0,456.0 745.0,484.3 1040.0,499.5" fill="none" stroke="#1f4e79" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="155.0" cy="423.2" r="7" fill="#fff" stroke="#1f4e79" stroke-width="4"/>
+<circle cx="450.0" cy="456.0" r="7" fill="#fff" stroke="#1f4e79" stroke-width="4"/>
+<circle cx="745.0" cy="484.3" r="7" fill="#fff" stroke="#1f4e79" stroke-width="4"/>
+<circle cx="1040.0" cy="499.5" r="7" fill="#fff" stroke="#1f4e79" stroke-width="4"/>
+<polyline points="155.0,366.8 450.0,416.8 745.0,414.8 1040.0,435.9" fill="none" stroke="#c00000" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="155.0" cy="366.8" r="7" fill="#fff" stroke="#c00000" stroke-width="4"/>
+<circle cx="450.0" cy="416.8" r="7" fill="#fff" stroke="#c00000" stroke-width="4"/>
+<circle cx="745.0" cy="414.8" r="7" fill="#fff" stroke="#c00000" stroke-width="4"/>
+<circle cx="1040.0" cy="435.9" r="7" fill="#fff" stroke="#c00000" stroke-width="4"/>
+<polyline points="155.0,327.0 450.0,240.5 745.0,132.0 1040.0,266.0" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="155.0" cy="327.0" r="7" fill="#fff" stroke="#2e7d32" stroke-width="4"/>
+<circle cx="450.0" cy="240.5" r="7" fill="#fff" stroke="#2e7d32" stroke-width="4"/>
+<circle cx="745.0" cy="132.0" r="7" fill="#fff" stroke="#2e7d32" stroke-width="4"/>
+<circle cx="1040.0" cy="266.0" r="7" fill="#fff" stroke="#2e7d32" stroke-width="4"/>
+<text x="1074" y="62" font-family="Times New Roman" font-size="26" font-weight="bold">Обозначения</text>
+<line x1="1074" y1="108" x2="1120" y2="108" stroke="#1f4e79" stroke-width="4.5"/>
+<circle cx="1097" cy="108" r="7" fill="#fff" stroke="#1f4e79" stroke-width="4"/>
+<text x="1134" y="117" font-family="Times New Roman" font-size="26">PostgreSQL</text>
+<line x1="1074" y1="150" x2="1120" y2="150" stroke="#c00000" stroke-width="4.5"/>
+<circle cx="1097" cy="150" r="7" fill="#fff" stroke="#c00000" stroke-width="4"/>
+<text x="1134" y="159" font-family="Times New Roman" font-size="26">MongoDB A</text>
+<line x1="1074" y1="192" x2="1120" y2="192" stroke="#2e7d32" stroke-width="4.5"/>
+<circle cx="1097" cy="192" r="7" fill="#fff" stroke="#2e7d32" stroke-width="4"/>
+<text x="1134" y="201" font-family="Times New Roman" font-size="26">MongoDB B</text>
+</svg>
