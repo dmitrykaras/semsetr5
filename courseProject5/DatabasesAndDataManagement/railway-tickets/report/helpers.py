@@ -264,31 +264,20 @@ def listing(ctx: Ctx, caption: str, code: str, size: float = 9) -> None:
     n = ctx.listings
     cap = ctx.doc.add_paragraph(style="CaptionRU")
     cap.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    cap.paragraph_format.space_before = Pt(10)
-    cap.paragraph_format.space_after = Pt(3)
+    cap.paragraph_format.space_before = Pt(8)
+    cap.paragraph_format.space_after = Pt(2)
     cap.paragraph_format.keep_with_next = True
     _set_run_font(cap.add_run(f"Листинг {n} — {caption}"), size=12)
 
     p = ctx.doc.add_paragraph(style="ListingRU")
-    pPr = p._p.get_or_add_pPr()
-    _shade(pPr, "F5F5F5")
-    borders = OxmlElement("w:pBdr")
-    for edge in ("top", "left", "bottom", "right"):
-        el = OxmlElement(f"w:{edge}")
-        el.set(qn("w:val"), "single")
-        el.set(qn("w:sz"), "4")
-        el.set(qn("w:space"), "4")
-        el.set(qn("w:color"), "B0B0B0")
-        borders.append(el)
-    pPr.append(borders)
-
     lines = code.split("\n")
     for i, line in enumerate(lines):
         if i:
             p.add_run().add_break()
         run = p.add_run(line if line else " ")
         _set_run_font(run, name=MONO, size=size)
-    p.paragraph_format.space_after = Pt(10)
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(8)
 
 
 def page_footer(doc: Document) -> None:

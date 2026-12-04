@@ -19,7 +19,8 @@ import intro
 from helpers import Ctx, new_document, page_footer
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(os.path.dirname(BASE), "Курсовая работа (итог).docx")
+OUT = os.environ.get("REPORT_OUT") or os.path.join(
+    os.path.dirname(BASE), "Курсовая работа (итог).docx")
 
 
 def build_document(toc_pages: dict[str, int] | None = None,

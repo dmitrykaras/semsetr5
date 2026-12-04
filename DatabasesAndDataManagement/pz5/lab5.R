@@ -1,13 +1,3 @@
-# ============================================================================
-# Практическая работа №5
-# Тема: «Обработка больших данных в системе R»
-# Набор данных: nycflights13::flights (рейсы из Нью-Йорка, 2013 г.)
-#
-# Установка необходимых пакетов (выполняется один раз):
-# install.packages(c("dplyr", "tidyr", "ggplot2", "nycflights13", "scales"),
-#                  type = "binary")
-# ============================================================================
-
 suppressPackageStartupMessages({
   library(dplyr)
   library(tidyr)
@@ -16,8 +6,6 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-# При запуске из командной строки (Rscript lab5.R) рабочей папкой делается
-# папка самого скрипта, чтобы папка results/ всегда создавалась рядом с ним.
 if (!interactive()) {
   .args <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
   if (length(.args) == 1L) {
@@ -31,14 +19,10 @@ dir.create("results", showWarnings = FALSE)
 out_con <- file("results/r_output.txt", open = "wt", encoding = "UTF-8")
 sink(out_con, split = TRUE)
 
-cat("====================================================================\n")
 cat("  ПРАКТИЧЕСКАЯ РАБОТА №5. ОБРАБОТКА БОЛЬШИХ ДАННЫХ В СИСТЕМЕ R\n")
 cat("  Набор данных: nycflights13::flights\n")
-cat("====================================================================\n\n")
 
-# ----------------------------------------------------------------------------
 # 1. ОБЩАЯ ИНФОРМАЦИЯ О НАБОРЕ ДАННЫХ
-# ----------------------------------------------------------------------------
 cat("===== 1. ОБЩАЯ ИНФОРМАЦИЯ О НАБОРЕ ДАННЫХ =====\n")
 cat("Размерность: ", nrow(flights), " строк x ", ncol(flights), " столбцов\n\n", sep = "")
 cat("Структура набора данных:\n")
@@ -56,9 +40,7 @@ write.csv(types, "results/tab_types.csv", row.names = FALSE, fileEncoding = "UTF
 cat("\nПервые 5 строк:\n")
 print(head(flights, 5))
 
-# ----------------------------------------------------------------------------
 # 2. КАЧЕСТВО ДАННЫХ: ПРОПУСКИ, ДУБЛИКАТЫ, НЕКОРРЕКТНЫЕ ЗНАЧЕНИЯ
-# ----------------------------------------------------------------------------
 cat("\n\n===== 2. КАЧЕСТВО ДАННЫХ =====\n")
 
 na_count <- colSums(is.na(flights))
@@ -98,9 +80,7 @@ cat("  рейсов со скоростью > 600 миль/ч: ", sum(speed_chec
 cat("  доля аномалий по скорости, %: ",
     round(100 * mean(speed_check$speed_mph < 100 | speed_check$speed_mph > 600), 3), "\n", sep = "")
 
-# ----------------------------------------------------------------------------
 # 3. ПРЕДВАРИТЕЛЬНАЯ ОБРАБОТКА ДАННЫХ
-# ----------------------------------------------------------------------------
 cat("\n\n===== 3. ПРЕДВАРИТЕЛЬНАЯ ОБРАБОТКА =====\n")
 
 month_ru <- c("Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
@@ -134,9 +114,7 @@ cat("Осталось пропусков:    ", sum(is.na(flights_clean)), "\n",
 cat("\nКонтроль диапазона скорости после очистки:\n")
 print(summary(flights_clean$speed_mph))
 
-# ----------------------------------------------------------------------------
 # 4. ФИЛЬТРАЦИЯ, ГРУППИРОВКА, АГРЕГИРОВАНИЕ, СОРТИРОВКА
-# ----------------------------------------------------------------------------
 cat("\n\n===== 4. ФИЛЬТРАЦИЯ, ГРУППИРОВКА, АГРЕГИРОВАНИЕ, СОРТИРОВКА =====\n")
 
 # 4.1. Фильтрация: сильно задержанные рейсы в июле
@@ -242,9 +220,7 @@ weekend_stats <- flights_clean |>
 print(weekend_stats)
 write.csv(weekend_stats, "results/tab_weekend.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
-# ----------------------------------------------------------------------------
 # 5. ОПИСАТЕЛЬНЫЕ СТАТИСТИКИ И ВИЗУАЛИЗАЦИИ
-# ----------------------------------------------------------------------------
 cat("\n\n===== 5. ОПИСАТЕЛЬНЫЕ СТАТИСТИКИ =====\n")
 
 describe_var <- function(x) {
@@ -303,7 +279,7 @@ cat("\nКоэффициенты корреляции:\n")
 cat("  distance ~ air_time:  ", round(cor(flights_clean$distance, flights_clean$air_time), 3), "\n", sep = "")
 cat("  dep_delay ~ arr_delay:", round(cor(flights_clean$dep_delay, flights_clean$arr_delay), 3), "\n", sep = "")
 
-# --- Визуализация 1: гистограмма задержек прибытия ---
+# Визуализация 1: гистограмма задержек прибытия
 p1 <- flights_clean |>
   filter(arr_delay >= -60, arr_delay <= 180) |>
   ggplot(aes(x = arr_delay)) +
@@ -321,7 +297,7 @@ p1 <- flights_clean |>
   theme_minimal(base_size = 13)
 ggsave("results/plot1_hist_arr_delay.png", p1, width = 9, height = 5.5, dpi = 150)
 
-# --- Визуализация 2: коробчатые диаграммы по авиакомпаниям ---
+# Визуализация 2: коробчатые диаграммы по авиакомпаниям
 p2 <- flights_clean |>
   ggplot(aes(x = reorder(carrier, dep_delay, FUN = mean),
              y = dep_delay, fill = carrier)) +
@@ -335,7 +311,7 @@ p2 <- flights_clean |>
   theme_minimal(base_size = 13)
 ggsave("results/plot2_box_carrier.png", p2, width = 9, height = 5.5, dpi = 150)
 
-# --- Визуализация 3: динамика средней задержки по месяцам ---
+# Визуализация 3: динамика средней задержки по месяцам
 by_month <- flights_clean |>
   group_by(month_name, origin) |>
   summarise(Средняя_задержка = mean(arr_delay), .groups = "drop")
@@ -352,7 +328,7 @@ p3 <- ggplot(by_month, aes(x = month_name, y = Средняя_задержка,
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave("results/plot3_month_origin.png", p3, width = 9, height = 5.5, dpi = 150)
 
-# --- Визуализация 4: зависимость времени полёта от расстояния ---
+# Визуализация 4: зависимость времени полёта от расстояния
 set.seed(123)
 samp <- flights_clean |> sample_n(5000)
 
