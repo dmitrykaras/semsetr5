@@ -1,53 +1,31 @@
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * Два потока, последовательно выводящие символы строки
+ * Два потока, выводящие символы строки
  */
 final class CharPrinting {
 
     private CharPrinting() { }
 
-    // вариант A
-
-    /** Задача потока: печатает свою строку посимвольно со случайной паузой */
+    /** Поток печатает свою строку посимвольно со случайной паузой */
     private static final class CharPrinter implements Runnable {
         private final String text;
-        private final String color;
 
-        CharPrinter(String text, String color) {
+        CharPrinter(String text) {
             this.text = text;
-            this.color = color;
         }
 
         @Override
         public void run() {
             for (char ch : text.toCharArray()) {
-                System.out.print(Ansi.paint(color, String.valueOf(ch)));
+                System.out.print(ch);
                 System.out.flush();
                 pause(60, 160);
             }
         }
     }
 
-    static void runFree() throws InterruptedException {
-        Ansi.section("Вариант A: два независимых потока");
-        System.out.println(Ansi.paint(Ansi.CYAN, "Поток-A") + " печатает «Hello, Java!»,  "
-                + Ansi.paint(Ansi.MAGENTA, "Поток-B") + " печатает «MULTITHREADING»\n");
-
-        Thread a = new Thread(new CharPrinter("Hello, Java!", Ansi.CYAN), "Поток-A");
-        Thread b = new Thread(new CharPrinter("MULTITHREADING", Ansi.MAGENTA), "Поток-B");
-
-        System.out.print("  ");
-        a.start();
-        b.start();
-        a.join();
-        b.join();
-        System.out.println("\n\n" + Ansi.paint(Ansi.GRAY,
-                "Символы перемешаны — порядок зависит от планировщика потоков."));
-    }
-
-    // вариант B
-    /** Общий «эстафетный» объект: хранит строку и номер следующего символа */
+    /** Общий объект: хранит строку и позицию следующего символа */
     private static final class Relay {
         private final String text;
         private int position = 0;
@@ -56,56 +34,71 @@ final class CharPrinting {
             this.text = text;
         }
 
-        /** Печатает символы, когда наступает очередь этого потока (parity) */
-        void work(int parity, String color) throws InterruptedException {
-            while (true) {
-                synchronized (this) {
-                    while (position < text.length() && position % 2 != parity) {
-                        wait(); // не наша очередь — ждём
-                    }
-                    if (position >= text.length()) {
-                        notifyAll();
-                        return; // строка закончилась
-                    }
-                    char ch = text.charAt(position);
-                    System.out.print(Ansi.paint(color, String.valueOf(ch)));
-                    System.out.flush();
-                    position++;
-                    notifyAll(); // будим соседа
+        /** Печатает символ, если наступила очередь потока. false - строка закончилась */
+        synchronized boolean printNext(int parity) throws InterruptedException {
+            while (position < text.length() && position % 2 != parity) {
+                wait();
+            }
+            if (position >= text.length()) {
+                notifyAll();
+                return false;
+            }
+            System.out.print(text.charAt(position));
+            System.out.flush();
+            position++;
+            notifyAll();
+            return true;
+        }
+    }
+
+    private static final class RelayTask implements Runnable {
+        private final Relay relay;
+        private final int parity;
+
+        RelayTask(Relay relay, int parity) {
+            this.relay = relay;
+            this.parity = parity;
+        }
+
+        @Override
+        public void run() {
+            try {
+                while (relay.printNext(parity)) {
+                    pause(90, 140); // работа вне блокировки
                 }
-                pause(90, 140); // «работа» вне блокировки
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
             }
         }
     }
 
-    static void runAlternating() throws InterruptedException {
-        Ansi.section("Вариант B: два потока строго по очереди (wait / notify)");
-        String text = "Многопоточность в Java работает!";
-        System.out.println(Ansi.paint(Ansi.CYAN, "Поток-A") + " — чётные позиции,  "
-                + Ansi.paint(Ansi.MAGENTA, "Поток-B") + " — нечётные\n");
+    static void run() throws InterruptedException {
+        System.out.println();
+        System.out.println("Задание 1. Два потока выводят символы строки.");
+        System.out.println();
 
-        Relay relay = new Relay(text);
-        Thread a = new Thread(() -> runRelay(relay, 0, Ansi.CYAN), "Поток-A");
-        Thread b = new Thread(() -> runRelay(relay, 1, Ansi.MAGENTA), "Поток-B");
-
-        System.out.print("  ");
+        System.out.println("а) без синхронизации, каждый поток печатает свою строку:");
+        System.out.print("   ");
+        Thread a = new Thread(new CharPrinter("Hello, Java!"), "Поток-1");
+        Thread b = new Thread(new CharPrinter("MULTITHREADING"), "Поток-2");
         a.start();
         b.start();
         a.join();
         b.join();
-        System.out.println("\n\n" + Ansi.paint(Ansi.GRAY,
-                "Строка собрана в правильном порядке — потоки передают друг другу эстафету."));
-    }
+        System.out.println();
+        System.out.println();
 
-    private static void runRelay(Relay relay, int parity, String color) {
-        try {
-            relay.work(parity, color);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        System.out.println("б) по очереди: Поток-1 печатает чётные символы, Поток-2 - нечётные:");
+        System.out.print("   ");
+        Relay relay = new Relay("Многопоточность в Java работает!");
+        Thread c = new Thread(new RelayTask(relay, 0), "Поток-1");
+        Thread d = new Thread(new RelayTask(relay, 1), "Поток-2");
+        c.start();
+        d.start();
+        c.join();
+        d.join();
+        System.out.println();
     }
-
-    // утилиты
 
     private static void pause(int minMs, int maxMs) {
         try {

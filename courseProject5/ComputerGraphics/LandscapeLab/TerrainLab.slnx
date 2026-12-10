@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TerrainLab.App/TerrainLab.App.csproj" />
+  <Project Path="TerrainLab.Core/TerrainLab.Core.csproj" />
+  <Project Path="TerrainLab.Tests/TerrainLab.Tests.csproj" />
+</Solution>
