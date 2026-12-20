@@ -1,0 +1,113 @@
+﻿
+
+              GPSS World Simulation Report - p09_10.1.4
+
+
+                   Thursday, December 17, 2026 20:37:08  
+
+           START TIME           END TIME  BLOCKS  FACILITIES  STORAGES
+                0.000          50032.090    36        4          0
+
+
+              NAME                       VALUE  
+          E1                              4.000
+          E2                             12.000
+          E23                             3.000
+          E3                             20.000
+          EDGE1                       10008.000
+          EDGE2                       10004.000
+          EDGE3                       10006.000
+          LMISS                          28.000
+          ORIGIN                      10009.000
+          QE1                         10007.000
+          QE2                         10003.000
+          QE3                         10005.000
+          QO                          10002.000
+          RT                          10000.000
+          WQO                         10001.000
+
+
+ LABEL              LOC  BLOCK TYPE     ENTRY COUNT CURRENT COUNT RETRY
+                    1    GENERATE        100000             0       0
+                    2    TRANSFER        100000             0       0
+E23                 3    TRANSFER         66675             0       0
+E1                  4    QUEUE            33325             0       0
+                    5    SEIZE            33325             0       0
+                    6    DEPART           33325             0       0
+                    7    ADVANCE          33325             0       0
+                    8    RELEASE          33325             0       0
+                    9    TRANSFER         33325             0       0
+                   10    TABULATE         30048             0       0
+                   11    TERMINATE        30048             0       0
+E2                 12    QUEUE            33598             0       0
+                   13    SEIZE            33598             0       0
+                   14    DEPART           33598             0       0
+                   15    ADVANCE          33598             0       0
+                   16    RELEASE          33598             0       0
+                   17    TRANSFER         33598             0       0
+                   18    TABULATE         30164             0       0
+                   19    TERMINATE        30164             0       0
+E3                 20    QUEUE            33077             0       0
+                   21    SEIZE            33077             0       0
+                   22    DEPART           33077             0       0
+                   23    ADVANCE          33077             0       0
+                   24    RELEASE          33077             0       0
+                   25    TRANSFER         33077             0       0
+                   26    TABULATE         29829             0       0
+                   27    TERMINATE        29829             0       0
+LMISS              28    ADVANCE           9959             0       0
+                   29    QUEUE             9959             0       0
+                   30    SEIZE             9959             0       0
+                   31    DEPART            9959             0       0
+                   32    ADVANCE           9959             0       0
+                   33    RELEASE           9959             0       0
+                   34    ADVANCE           9959             0       0
+                   35    TABULATE          9959             0       0
+                   36    TERMINATE         9959             0       0
+
+
+FACILITY         ENTRIES  UTIL.   AVE. TIME AVAIL. OWNER PEND INTER RETRY DELAY
+ EDGE2            33598    0.839       1.250  1        0    0    0     0      0
+ EDGE3            33077    0.822       1.243  1        0    0    0     0      0
+ EDGE1            33325    0.839       1.259  1        0    0    0     0      0
+ ORIGIN            9959    0.330       1.660  1        0    0    0     0      0
+
+
+QUEUE              MAX CONT. ENTRY ENTRY(0) AVE.CONT. AVE.TIME   AVE.(-0) RETRY
+ QO                  6    0   9959   6560     0.169      0.848      2.484   0
+ QE2                48    0  33598   5389     4.449      6.626      7.891   0
+ QE3                33    0  33077   5930     3.701      5.598      6.821   0
+ QE1                39    0  33325   5365     3.921      5.887      7.017   0
+
+
+TABLE              MEAN    STD.DEV.       RANGE           RETRY FREQUENCY CUM.%
+ RT                9.532    9.929                           0
+                                       _  -        5.000         44314    44.31
+                                   5.000  -       10.000         22950    67.26
+                                  10.000  -       15.000         11437    78.70
+                                  15.000  -       20.000          5809    84.51
+                                  20.000  -       25.000          5793    90.30
+                                  25.000  -       30.000          4584    94.89
+                                  30.000  -       35.000          2414    97.30
+                                  35.000  -       40.000          1267    98.57
+                                  40.000  -       45.000           733    99.30
+                                  45.000  -       50.000           383    99.68
+                                  50.000  -       55.000           139    99.82
+                                  55.000  -       60.000            64    99.89
+                                  60.000  -       65.000            57    99.94
+                                  65.000  -       70.000            37    99.98
+                                  70.000  -       75.000             4    99.98
+                                  75.000  -       80.000             9    99.99
+                                  80.000  -       85.000             2   100.00
+                                  85.000  -       90.000             4   100.00
+ WQO               0.848    1.842                           0
+                                       _  -        2.000          8418    84.53
+                                   2.000  -        4.000           839    92.95
+                                   4.000  -        6.000           415    97.12
+                                   6.000  -        8.000           156    98.68
+                                   8.000  -       10.000            76    99.45
+                                  10.000  -       12.000            29    99.74
+                                  12.000  -       14.000            15    99.89
+                                  14.000  -       16.000             9    99.98
+                                  16.000  -       18.000             2   100.00
+

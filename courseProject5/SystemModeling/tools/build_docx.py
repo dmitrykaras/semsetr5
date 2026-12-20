@@ -445,7 +445,10 @@ def build(toc_pages=None):
 
 
 def main():
-    load_kv()
+    try:
+        load_kv()
+    except FileNotFoundError:
+        pass
     toc_pages = None
     if os.path.exists(TOC_JSON):
         with open(TOC_JSON, encoding="utf-8") as f:

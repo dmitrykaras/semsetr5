@@ -1,0 +1,86 @@
+;  lambda = 2000 запросов/с, mu(edge) = 800/с, mu(Origin) = 600/с,
+;  P_hit = 0,8, t_net = 10 мс, N = 100 000 запросов.
+
+; гистограммы (Table Window)
+RT      TABLE   M1,5,5,30        ; время отклика, классы по 5 мс
+WQO     QTABLE  QO,2,2,30        ; ожидание в очереди к Origin, классы по 2 мс
+
+; входной поток: интервал 0,5 мс (2000 запросов/с)
+        GENERATE (Exponential(2,0,0.5)),,,100000
+
+; распределение по трём edge-серверам: по 1/3
+        TRANSFER .6667,E1,E23
+E23     TRANSFER .5,E2,E3
+
+; edge-сервер 1
+E1      QUEUE   QE1
+        SEIZE   EDGE1
+        DEPART  QE1
+        ADVANCE (Exponential(3,0,1.25))
+        RELEASE EDGE1
+        TRANSFER .3,,LMISS       ; 20 % — промах, 80 % — попадание
+        TABULATE RT
+        TERMINATE 1
+
+; edge-сервер 2
+E2      QUEUE   QE2
+        SEIZE   EDGE2
+        DEPART  QE2
+        ADVANCE (Exponential(4,0,1.25))
+        RELEASE EDGE2
+        TRANSFER .3,,LMISS
+        TABULATE RT
+        TERMINATE 1
+
+; edge-сервер 3
+E3      QUEUE   QE3
+        SEIZE   EDGE3
+        DEPART  QE3
+        ADVANCE (Exponential(5,0,1.25))
+        RELEASE EDGE3
+        TRANSFER .3,,LMISS
+        TABULATE RT
+        TERMINATE 1
+
+; промах: передача на Origin, обслуживание и возврат
+LMISS   ADVANCE 10               ; edge -> Origin, 10 мс
+        QUEUE   QO
+        SEIZE   ORIGIN
+        DEPART  QO
+        ADVANCE (Exponential(6,0,1.6667))
+        RELEASE ORIGIN
+        ADVANCE 10               ; Origin -> edge, 10 мс
+        TABULATE RT
+        TERMINATE 1
+
+; управляющая карта
+
+        RMULT   1000,1001,1002,1003,1004,1005,1006
+        START   100000
+        CLEAR
+        RMULT   1073,1074,1075,1076,1077,1078,1079
+        START   100000
+        CLEAR
+        RMULT   1146,1147,1148,1149,1150,1151,1152
+        START   100000
+        CLEAR
+        RMULT   1219,1220,1221,1222,1223,1224,1225
+        START   100000
+        CLEAR
+        RMULT   1292,1293,1294,1295,1296,1297,1298
+        START   100000
+        CLEAR
+        RMULT   1365,1366,1367,1368,1369,1370,1371
+        START   100000
+        CLEAR
+        RMULT   1438,1439,1440,1441,1442,1443,1444
+        START   100000
+        CLEAR
+        RMULT   1511,1512,1513,1514,1515,1516,1517
+        START   100000
+        CLEAR
+        RMULT   1584,1585,1586,1587,1588,1589,1590
+        START   100000
+        CLEAR
+        RMULT   1657,1658,1659,1660,1661,1662,1663
+        START   100000

@@ -1,0 +1,2105 @@
+{
+ "base10": {
+  "T": {
+   "mean": 12.375399999999999,
+   "sd": 0.2520287461558479,
+   "ci": 0.1562090352430215,
+   "n": 10,
+   "min": 11.867,
+   "max": 12.842
+  },
+  "util": {
+   "mean": 0.6686,
+   "sd": 0.005081557066709206,
+   "ci": 0.003149581700621355,
+   "n": 10,
+   "min": 0.66,
+   "max": 0.675
+  },
+  "maxq": 26,
+  "runs": [
+   {
+    "file": "report_base10.1.10__-__REPORT.txt",
+    "end_time": 50057.491,
+    "edge": [
+     {
+      "entries": 33190,
+      "util": 0.819,
+      "ave_time": 1.235
+     },
+     {
+      "entries": 33290,
+      "util": 0.833,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33520,
+      "util": 0.822,
+      "ave_time": 1.228
+     }
+    ],
+    "origin": {
+     "entries": 20186,
+     "util": 0.675,
+     "ave_time": 1.673
+    },
+    "queue": {
+     "QO": {
+      "max": 23,
+      "entry": 20186,
+      "entry0": 6550,
+      "ave_cont": 1.386,
+      "ave_time": 3.437,
+      "ave_time0": 5.088
+     },
+     "QE2": {
+      "max": 34,
+      "entry": 33290,
+      "entry0": 5456,
+      "ave_cont": 3.891,
+      "ave_time": 5.851,
+      "ave_time0": 6.998
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33520,
+      "entry0": 5989,
+      "ave_cont": 3.77,
+      "ave_time": 5.63,
+      "ave_time0": 6.855
+     },
+     "QE1": {
+      "max": 29,
+      "entry": 33190,
+      "entry0": 5932,
+      "ave_cont": 3.446,
+      "ave_time": 5.197,
+      "ave_time0": 6.328
+     }
+    },
+    "RT": {
+     "mean": 11.867,
+     "sd": 12.233
+    },
+    "WQO": {
+     "mean": 3.437,
+     "sd": 4.89
+    }
+   },
+   {
+    "file": "report_base10.1.1__-__REPORT.txt",
+    "end_time": 50135.603,
+    "edge": [
+     {
+      "entries": 33422,
+      "util": 0.825,
+      "ave_time": 1.238
+     },
+     {
+      "entries": 33476,
+      "util": 0.842,
+      "ave_time": 1.26
+     },
+     {
+      "entries": 33102,
+      "util": 0.824,
+      "ave_time": 1.248
+     }
+    ],
+    "origin": {
+     "entries": 19928,
+     "util": 0.666,
+     "ave_time": 1.677
+    },
+    "queue": {
+     "QO": {
+      "max": 22,
+      "entry": 19928,
+      "entry0": 6611,
+      "ave_cont": 1.336,
+      "ave_time": 3.36,
+      "ave_time0": 5.028
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33476,
+      "entry0": 5388,
+      "ave_cont": 4.304,
+      "ave_time": 6.446,
+      "ave_time0": 7.683
+     },
+     "QE3": {
+      "max": 39,
+      "entry": 33102,
+      "entry0": 5987,
+      "ave_cont": 3.659,
+      "ave_time": 5.543,
+      "ave_time0": 6.766
+     },
+     "QE1": {
+      "max": 37,
+      "entry": 33422,
+      "entry0": 5904,
+      "ave_cont": 3.945,
+      "ave_time": 5.918,
+      "ave_time0": 7.187
+     }
+    },
+    "RT": {
+     "mean": 12.209,
+     "sd": 12.441
+    },
+    "WQO": {
+     "mean": 3.36,
+     "sd": 4.663
+    }
+   },
+   {
+    "file": "report_base10.1.2__-__REPORT.txt",
+    "end_time": 49918.472,
+    "edge": [
+     {
+      "entries": 33350,
+      "util": 0.832,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33382,
+      "util": 0.841,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33268,
+      "util": 0.825,
+      "ave_time": 1.237
+     }
+    ],
+    "origin": {
+     "entries": 20173,
+     "util": 0.67,
+     "ave_time": 1.658
+    },
+    "queue": {
+     "QO": {
+      "max": 25,
+      "entry": 20173,
+      "entry0": 6768,
+      "ave_cont": 1.358,
+      "ave_time": 3.361,
+      "ave_time0": 5.058
+     },
+     "QE2": {
+      "max": 41,
+      "entry": 33382,
+      "entry0": 5330,
+      "ave_cont": 4.085,
+      "ave_time": 6.108,
+      "ave_time0": 7.269
+     },
+     "QE3": {
+      "max": 32,
+      "entry": 33268,
+      "entry0": 5768,
+      "ave_cont": 3.806,
+      "ave_time": 5.71,
+      "ave_time0": 6.908
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33350,
+      "entry0": 5594,
+      "ave_cont": 4.505,
+      "ave_time": 6.742,
+      "ave_time0": 8.101
+     }
+    },
+    "RT": {
+     "mean": 12.481,
+     "sd": 12.646
+    },
+    "WQO": {
+     "mean": 3.361,
+     "sd": 4.874
+    }
+   },
+   {
+    "file": "report_base10.1.3__-__REPORT.txt",
+    "end_time": 50187.539,
+    "edge": [
+     {
+      "entries": 33373,
+      "util": 0.828,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33099,
+      "util": 0.827,
+      "ave_time": 1.254
+     },
+     {
+      "entries": 33528,
+      "util": 0.837,
+      "ave_time": 1.253
+     }
+    ],
+    "origin": {
+     "entries": 20072,
+     "util": 0.67,
+     "ave_time": 1.676
+    },
+    "queue": {
+     "QO": {
+      "max": 17,
+      "entry": 20072,
+      "entry0": 6686,
+      "ave_cont": 1.247,
+      "ave_time": 3.118,
+      "ave_time0": 4.675
+     },
+     "QE2": {
+      "max": 36,
+      "entry": 33099,
+      "entry0": 5592,
+      "ave_cont": 3.985,
+      "ave_time": 6.043,
+      "ave_time0": 7.271
+     },
+     "QE3": {
+      "max": 42,
+      "entry": 33528,
+      "entry0": 5466,
+      "ave_cont": 4.242,
+      "ave_time": 6.35,
+      "ave_time0": 7.587
+     },
+     "QE1": {
+      "max": 41,
+      "entry": 33373,
+      "entry0": 5729,
+      "ave_cont": 4.114,
+      "ave_time": 6.187,
+      "ave_time0": 7.469
+     }
+    },
+    "RT": {
+     "mean": 12.421,
+     "sd": 12.505
+    },
+    "WQO": {
+     "mean": 3.118,
+     "sd": 4.271
+    }
+   },
+   {
+    "file": "report_base10.1.4__-__REPORT.txt",
+    "end_time": 50039.067,
+    "edge": [
+     {
+      "entries": 33325,
+      "util": 0.838,
+      "ave_time": 1.259
+     },
+     {
+      "entries": 33598,
+      "util": 0.839,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 33077,
+      "util": 0.822,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 20059,
+     "util": 0.673,
+     "ave_time": 1.679
+    },
+    "queue": {
+     "QO": {
+      "max": 26,
+      "entry": 20059,
+      "entry0": 6453,
+      "ave_cont": 1.403,
+      "ave_time": 3.499,
+      "ave_time0": 5.159
+     },
+     "QE2": {
+      "max": 48,
+      "entry": 33598,
+      "entry0": 5389,
+      "ave_cont": 4.449,
+      "ave_time": 6.626,
+      "ave_time0": 7.891
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33077,
+      "entry0": 5930,
+      "ave_cont": 3.701,
+      "ave_time": 5.598,
+      "ave_time0": 6.821
+     },
+     "QE1": {
+      "max": 39,
+      "entry": 33325,
+      "entry0": 5365,
+      "ave_cont": 3.921,
+      "ave_time": 5.887,
+      "ave_time0": 7.017
+     }
+    },
+    "RT": {
+     "mean": 12.341,
+     "sd": 12.634
+    },
+    "WQO": {
+     "mean": 3.499,
+     "sd": 4.995
+    }
+   },
+   {
+    "file": "report_base10.1.5__-__REPORT.txt",
+    "end_time": 49881.59,
+    "edge": [
+     {
+      "entries": 33329,
+      "util": 0.843,
+      "ave_time": 1.261
+     },
+     {
+      "entries": 33693,
+      "util": 0.844,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 32978,
+      "util": 0.828,
+      "ave_time": 1.252
+     }
+    ],
+    "origin": {
+     "entries": 19808,
+     "util": 0.67,
+     "ave_time": 1.687
+    },
+    "queue": {
+     "QO": {
+      "max": 20,
+      "entry": 19808,
+      "entry0": 6626,
+      "ave_cont": 1.35,
+      "ave_time": 3.399,
+      "ave_time0": 5.108
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33693,
+      "entry0": 5268,
+      "ave_cont": 4.29,
+      "ave_time": 6.352,
+      "ave_time0": 7.529
+     },
+     "QE3": {
+      "max": 38,
+      "entry": 32978,
+      "entry0": 5592,
+      "ave_cont": 3.89,
+      "ave_time": 5.883,
+      "ave_time0": 7.085
+     },
+     "QE1": {
+      "max": 35,
+      "entry": 33329,
+      "entry0": 5232,
+      "ave_cont": 4.2,
+      "ave_time": 6.286,
+      "ave_time0": 7.457
+     }
+    },
+    "RT": {
+     "mean": 12.399,
+     "sd": 12.369
+    },
+    "WQO": {
+     "mean": 3.399,
+     "sd": 4.8
+    }
+   },
+   {
+    "file": "report_base10.1.6__-__REPORT.txt",
+    "end_time": 49883.802,
+    "edge": [
+     {
+      "entries": 33195,
+      "util": 0.835,
+      "ave_time": 1.255
+     },
+     {
+      "entries": 33234,
+      "util": 0.831,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33571,
+      "util": 0.837,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 19865,
+     "util": 0.66,
+     "ave_time": 1.658
+    },
+    "queue": {
+     "QO": {
+      "max": 22,
+      "entry": 19865,
+      "entry0": 6835,
+      "ave_cont": 1.288,
+      "ave_time": 3.233,
+      "ave_time0": 4.929
+     },
+     "QE2": {
+      "max": 35,
+      "entry": 33234,
+      "entry0": 5556,
+      "ave_cont": 4.042,
+      "ave_time": 6.066,
+      "ave_time0": 7.284
+     },
+     "QE3": {
+      "max": 40,
+      "entry": 33571,
+      "entry0": 5401,
+      "ave_cont": 4.379,
+      "ave_time": 6.506,
+      "ave_time0": 7.754
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33195,
+      "entry0": 5412,
+      "ave_cont": 4.316,
+      "ave_time": 6.485,
+      "ave_time0": 7.749
+     }
+    },
+    "RT": {
+     "mean": 12.546,
+     "sd": 12.635
+    },
+    "WQO": {
+     "mean": 3.233,
+     "sd": 4.687
+    }
+   },
+   {
+    "file": "report_base10.1.7__-__REPORT.txt",
+    "end_time": 50011.189,
+    "edge": [
+     {
+      "entries": 33516,
+      "util": 0.836,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33245,
+      "util": 0.835,
+      "ave_time": 1.257
+     },
+     {
+      "entries": 33239,
+      "util": 0.837,
+      "ave_time": 1.259
+     }
+    ],
+    "origin": {
+     "entries": 19940,
+     "util": 0.66,
+     "ave_time": 1.655
+    },
+    "queue": {
+     "QO": {
+      "max": 19,
+      "entry": 19940,
+      "entry0": 6875,
+      "ave_cont": 1.244,
+      "ave_time": 3.119,
+      "ave_time0": 4.761
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33245,
+      "entry0": 5493,
+      "ave_cont": 4.238,
+      "ave_time": 6.376,
+      "ave_time0": 7.638
+     },
+     "QE3": {
+      "max": 36,
+      "entry": 33239,
+      "entry0": 5464,
+      "ave_cont": 4.063,
+      "ave_time": 6.112,
+      "ave_time0": 7.315
+     },
+     "QE1": {
+      "max": 43,
+      "entry": 33516,
+      "entry0": 5548,
+      "ave_cont": 4.148,
+      "ave_time": 6.19,
+      "ave_time0": 7.418
+     }
+    },
+    "RT": {
+     "mean": 12.42,
+     "sd": 12.497
+    },
+    "WQO": {
+     "mean": 3.119,
+     "sd": 4.489
+    }
+   },
+   {
+    "file": "report_base10.1.8__-__REPORT.txt",
+    "end_time": 49680.626,
+    "edge": [
+     {
+      "entries": 33356,
+      "util": 0.841,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33235,
+      "util": 0.842,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33409,
+      "util": 0.837,
+      "ave_time": 1.245
+     }
+    ],
+    "origin": {
+     "entries": 19943,
+     "util": 0.671,
+     "ave_time": 1.673
+    },
+    "queue": {
+     "QO": {
+      "max": 18,
+      "entry": 19943,
+      "entry0": 6577,
+      "ave_cont": 1.345,
+      "ave_time": 3.35,
+      "ave_time0": 4.999
+     },
+     "QE2": {
+      "max": 46,
+      "entry": 33235,
+      "entry0": 5247,
+      "ave_cont": 4.365,
+      "ave_time": 6.525,
+      "ave_time0": 7.748
+     },
+     "QE3": {
+      "max": 49,
+      "entry": 33409,
+      "entry0": 5344,
+      "ave_cont": 4.257,
+      "ave_time": 6.33,
+      "ave_time0": 7.535
+     },
+     "QE1": {
+      "max": 55,
+      "entry": 33356,
+      "entry0": 5300,
+      "ave_cont": 4.664,
+      "ave_time": 6.946,
+      "ave_time0": 8.258
+     }
+    },
+    "RT": {
+     "mean": 12.842,
+     "sd": 13.045
+    },
+    "WQO": {
+     "mean": 3.35,
+     "sd": 4.622
+    }
+   },
+   {
+    "file": "report_base10.1.9__-__REPORT.txt",
+    "end_time": 50235.812,
+    "edge": [
+     {
+      "entries": 33431,
+      "util": 0.831,
+      "ave_time": 1.249
+     },
+     {
+      "entries": 33274,
+      "util": 0.829,
+      "ave_time": 1.252
+     },
+     {
+      "entries": 33295,
+      "util": 0.824,
+      "ave_time": 1.244
+     }
+    ],
+    "origin": {
+     "entries": 20158,
+     "util": 0.671,
+     "ave_time": 1.673
+    },
+    "queue": {
+     "QO": {
+      "max": 17,
+      "entry": 20158,
+      "entry0": 6602,
+      "ave_cont": 1.337,
+      "ave_time": 3.331,
+      "ave_time0": 4.953
+     },
+     "QE2": {
+      "max": 45,
+      "entry": 33274,
+      "entry0": 5608,
+      "ave_cont": 4.212,
+      "ave_time": 6.359,
+      "ave_time0": 7.648
+     },
+     "QE3": {
+      "max": 35,
+      "entry": 33295,
+      "entry0": 5858,
+      "ave_cont": 3.812,
+      "ave_time": 5.752,
+      "ave_time0": 6.98
+     },
+     "QE1": {
+      "max": 33,
+      "entry": 33431,
+      "entry0": 5714,
+      "ave_cont": 3.799,
+      "ave_time": 5.709,
+      "ave_time0": 6.886
+     }
+    },
+    "RT": {
+     "mean": 12.228,
+     "sd": 12.438
+    },
+    "WQO": {
+     "mean": 3.331,
+     "sd": 4.556
+    }
+   }
+  ]
+ },
+ "p09_10": {
+  "T": {
+   "mean": 9.630799999999999,
+   "sd": 0.2739605811061148,
+   "ci": 0.1698025273781284,
+   "n": 10,
+   "min": 9.078,
+   "max": 10.106
+  },
+  "util": {
+   "mean": 0.33470000000000005,
+   "sd": 0.003400980250849259,
+   "ci": 0.0021079493985071544,
+   "n": 10,
+   "min": 0.33,
+   "max": 0.34
+  },
+  "maxq": 10,
+  "runs": [
+   {
+    "file": "report_p09_10.1.10__-__REPORT.txt",
+    "end_time": 50054.597,
+    "edge": [
+     {
+      "entries": 33190,
+      "util": 0.819,
+      "ave_time": 1.235
+     },
+     {
+      "entries": 33290,
+      "util": 0.833,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33520,
+      "util": 0.822,
+      "ave_time": 1.228
+     }
+    ],
+    "origin": {
+     "entries": 10123,
+     "util": 0.34,
+     "ave_time": 1.679
+    },
+    "queue": {
+     "QO": {
+      "max": 7,
+      "entry": 10123,
+      "entry0": 6673,
+      "ave_cont": 0.17,
+      "ave_time": 0.838,
+      "ave_time0": 2.46
+     },
+     "QE2": {
+      "max": 34,
+      "entry": 33290,
+      "entry0": 5456,
+      "ave_cont": 3.892,
+      "ave_time": 5.851,
+      "ave_time0": 6.998
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33520,
+      "entry0": 5989,
+      "ave_cont": 3.77,
+      "ave_time": 5.63,
+      "ave_time0": 6.855
+     },
+     "QE1": {
+      "max": 29,
+      "entry": 33190,
+      "entry0": 5932,
+      "ave_cont": 3.446,
+      "ave_time": 5.197,
+      "ave_time0": 6.328
+     }
+    },
+    "RT": {
+     "mean": 9.078,
+     "sd": 9.457
+    },
+    "WQO": {
+     "mean": 0.838,
+     "sd": 1.787
+    }
+   },
+   {
+    "file": "report_p09_10.1.1__-__REPORT.txt",
+    "end_time": 50135.953,
+    "edge": [
+     {
+      "entries": 33422,
+      "util": 0.825,
+      "ave_time": 1.238
+     },
+     {
+      "entries": 33476,
+      "util": 0.842,
+      "ave_time": 1.26
+     },
+     {
+      "entries": 33102,
+      "util": 0.824,
+      "ave_time": 1.248
+     }
+    ],
+    "origin": {
+     "entries": 9886,
+     "util": 0.332,
+     "ave_time": 1.685
+    },
+    "queue": {
+     "QO": {
+      "max": 7,
+      "entry": 9886,
+      "entry0": 6663,
+      "ave_cont": 0.153,
+      "ave_time": 0.777,
+      "ave_time0": 2.383
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33476,
+      "entry0": 5388,
+      "ave_cont": 4.304,
+      "ave_time": 6.446,
+      "ave_time0": 7.683
+     },
+     "QE3": {
+      "max": 39,
+      "entry": 33102,
+      "entry0": 5987,
+      "ave_cont": 3.659,
+      "ave_time": 5.543,
+      "ave_time0": 6.766
+     },
+     "QE1": {
+      "max": 37,
+      "entry": 33422,
+      "entry0": 5904,
+      "ave_cont": 3.945,
+      "ave_time": 5.918,
+      "ave_time0": 7.187
+     }
+    },
+    "RT": {
+     "mean": 9.44,
+     "sd": 9.826
+    },
+    "WQO": {
+     "mean": 0.777,
+     "sd": 1.732
+    }
+   },
+   {
+    "file": "report_p09_10.1.2__-__REPORT.txt",
+    "end_time": 49923.246,
+    "edge": [
+     {
+      "entries": 33350,
+      "util": 0.832,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33382,
+      "util": 0.841,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33268,
+      "util": 0.825,
+      "ave_time": 1.237
+     }
+    ],
+    "origin": {
+     "entries": 10203,
+     "util": 0.338,
+     "ave_time": 1.653
+    },
+    "queue": {
+     "QO": {
+      "max": 10,
+      "entry": 10203,
+      "entry0": 6739,
+      "ave_cont": 0.182,
+      "ave_time": 0.889,
+      "ave_time0": 2.617
+     },
+     "QE2": {
+      "max": 41,
+      "entry": 33382,
+      "entry0": 5330,
+      "ave_cont": 4.084,
+      "ave_time": 6.108,
+      "ave_time0": 7.269
+     },
+     "QE3": {
+      "max": 32,
+      "entry": 33268,
+      "entry0": 5768,
+      "ave_cont": 3.805,
+      "ave_time": 5.71,
+      "ave_time0": 6.908
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33350,
+      "entry0": 5594,
+      "ave_cont": 4.504,
+      "ave_time": 6.742,
+      "ave_time0": 8.101
+     }
+    },
+    "RT": {
+     "mean": 9.734,
+     "sd": 10.04
+    },
+    "WQO": {
+     "mean": 0.889,
+     "sd": 2.069
+    }
+   },
+   {
+    "file": "report_p09_10.1.3__-__REPORT.txt",
+    "end_time": 50187.814,
+    "edge": [
+     {
+      "entries": 33373,
+      "util": 0.828,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33099,
+      "util": 0.827,
+      "ave_time": 1.254
+     },
+     {
+      "entries": 33528,
+      "util": 0.837,
+      "ave_time": 1.253
+     }
+    ],
+    "origin": {
+     "entries": 10083,
+     "util": 0.336,
+     "ave_time": 1.674
+    },
+    "queue": {
+     "QO": {
+      "max": 7,
+      "entry": 10083,
+      "entry0": 6634,
+      "ave_cont": 0.169,
+      "ave_time": 0.843,
+      "ave_time0": 2.464
+     },
+     "QE2": {
+      "max": 36,
+      "entry": 33099,
+      "entry0": 5592,
+      "ave_cont": 3.985,
+      "ave_time": 6.043,
+      "ave_time0": 7.271
+     },
+     "QE3": {
+      "max": 42,
+      "entry": 33528,
+      "entry0": 5466,
+      "ave_cont": 4.242,
+      "ave_time": 6.35,
+      "ave_time0": 7.587
+     },
+     "QE1": {
+      "max": 41,
+      "entry": 33373,
+      "entry0": 5729,
+      "ave_cont": 4.114,
+      "ave_time": 6.187,
+      "ave_time0": 7.469
+     }
+    },
+    "RT": {
+     "mean": 9.715,
+     "sd": 9.973
+    },
+    "WQO": {
+     "mean": 0.843,
+     "sd": 1.802
+    }
+   },
+   {
+    "file": "report_p09_10.1.4__-__REPORT.txt",
+    "end_time": 50032.09,
+    "edge": [
+     {
+      "entries": 33325,
+      "util": 0.839,
+      "ave_time": 1.259
+     },
+     {
+      "entries": 33598,
+      "util": 0.839,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 33077,
+      "util": 0.822,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 9959,
+     "util": 0.33,
+     "ave_time": 1.66
+    },
+    "queue": {
+     "QO": {
+      "max": 6,
+      "entry": 9959,
+      "entry0": 6560,
+      "ave_cont": 0.169,
+      "ave_time": 0.848,
+      "ave_time0": 2.484
+     },
+     "QE2": {
+      "max": 48,
+      "entry": 33598,
+      "entry0": 5389,
+      "ave_cont": 4.449,
+      "ave_time": 6.626,
+      "ave_time0": 7.891
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33077,
+      "entry0": 5930,
+      "ave_cont": 3.701,
+      "ave_time": 5.598,
+      "ave_time0": 6.821
+     },
+     "QE1": {
+      "max": 39,
+      "entry": 33325,
+      "entry0": 5365,
+      "ave_cont": 3.921,
+      "ave_time": 5.887,
+      "ave_time0": 7.017
+     }
+    },
+    "RT": {
+     "mean": 9.532,
+     "sd": 9.929
+    },
+    "WQO": {
+     "mean": 0.848,
+     "sd": 1.842
+    }
+   },
+   {
+    "file": "report_p09_10.1.5__-__REPORT.txt",
+    "end_time": 49881.42,
+    "edge": [
+     {
+      "entries": 33329,
+      "util": 0.843,
+      "ave_time": 1.261
+     },
+     {
+      "entries": 33693,
+      "util": 0.845,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 32978,
+      "util": 0.828,
+      "ave_time": 1.252
+     }
+    ],
+    "origin": {
+     "entries": 9915,
+     "util": 0.334,
+     "ave_time": 1.682
+    },
+    "queue": {
+     "QO": {
+      "max": 8,
+      "entry": 9915,
+      "entry0": 6629,
+      "ave_cont": 0.167,
+      "ave_time": 0.839,
+      "ave_time0": 2.531
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33693,
+      "entry0": 5268,
+      "ave_cont": 4.29,
+      "ave_time": 6.352,
+      "ave_time0": 7.529
+     },
+     "QE3": {
+      "max": 38,
+      "entry": 32978,
+      "entry0": 5592,
+      "ave_cont": 3.89,
+      "ave_time": 5.883,
+      "ave_time0": 7.085
+     },
+     "QE1": {
+      "max": 35,
+      "entry": 33329,
+      "entry0": 5232,
+      "ave_cont": 4.2,
+      "ave_time": 6.286,
+      "ave_time0": 7.457
+     }
+    },
+    "RT": {
+     "mean": 9.663,
+     "sd": 9.708
+    },
+    "WQO": {
+     "mean": 0.839,
+     "sd": 1.925
+    }
+   },
+   {
+    "file": "report_p09_10.1.6__-__REPORT.txt",
+    "end_time": 49882.232,
+    "edge": [
+     {
+      "entries": 33195,
+      "util": 0.835,
+      "ave_time": 1.255
+     },
+     {
+      "entries": 33234,
+      "util": 0.831,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33571,
+      "util": 0.837,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 9937,
+     "util": 0.332,
+     "ave_time": 1.666
+    },
+    "queue": {
+     "QO": {
+      "max": 9,
+      "entry": 9937,
+      "entry0": 6693,
+      "ave_cont": 0.163,
+      "ave_time": 0.818,
+      "ave_time0": 2.504
+     },
+     "QE2": {
+      "max": 35,
+      "entry": 33234,
+      "entry0": 5556,
+      "ave_cont": 4.042,
+      "ave_time": 6.066,
+      "ave_time0": 7.284
+     },
+     "QE3": {
+      "max": 40,
+      "entry": 33571,
+      "entry0": 5401,
+      "ave_cont": 4.379,
+      "ave_time": 6.506,
+      "ave_time0": 7.754
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33195,
+      "entry0": 5412,
+      "ave_cont": 4.316,
+      "ave_time": 6.485,
+      "ave_time0": 7.749
+     }
+    },
+    "RT": {
+     "mean": 9.836,
+     "sd": 10.085
+    },
+    "WQO": {
+     "mean": 0.818,
+     "sd": 1.924
+    }
+   },
+   {
+    "file": "report_p09_10.1.7__-__REPORT.txt",
+    "end_time": 50008.906,
+    "edge": [
+     {
+      "entries": 33516,
+      "util": 0.836,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33245,
+      "util": 0.836,
+      "ave_time": 1.257
+     },
+     {
+      "entries": 33239,
+      "util": 0.837,
+      "ave_time": 1.259
+     }
+    ],
+    "origin": {
+     "entries": 10052,
+     "util": 0.331,
+     "ave_time": 1.647
+    },
+    "queue": {
+     "QO": {
+      "max": 6,
+      "entry": 10052,
+      "entry0": 6776,
+      "ave_cont": 0.158,
+      "ave_time": 0.787,
+      "ave_time0": 2.416
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33245,
+      "entry0": 5493,
+      "ave_cont": 4.239,
+      "ave_time": 6.376,
+      "ave_time0": 7.638
+     },
+     "QE3": {
+      "max": 36,
+      "entry": 33239,
+      "entry0": 5464,
+      "ave_cont": 4.063,
+      "ave_time": 6.112,
+      "ave_time0": 7.315
+     },
+     "QE1": {
+      "max": 43,
+      "entry": 33516,
+      "entry0": 5548,
+      "ave_cont": 4.148,
+      "ave_time": 6.19,
+      "ave_time0": 7.418
+     }
+    },
+    "RT": {
+     "mean": 9.735,
+     "sd": 10.001
+    },
+    "WQO": {
+     "mean": 0.787,
+     "sd": 1.746
+    }
+   },
+   {
+    "file": "report_p09_10.1.8__-__REPORT.txt",
+    "end_time": 49663.112,
+    "edge": [
+     {
+      "entries": 33356,
+      "util": 0.841,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33235,
+      "util": 0.842,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33409,
+      "util": 0.838,
+      "ave_time": 1.245
+     }
+    ],
+    "origin": {
+     "entries": 9981,
+     "util": 0.336,
+     "ave_time": 1.671
+    },
+    "queue": {
+     "QO": {
+      "max": 10,
+      "entry": 9981,
+      "entry0": 6567,
+      "ave_cont": 0.183,
+      "ave_time": 0.909,
+      "ave_time0": 2.658
+     },
+     "QE2": {
+      "max": 46,
+      "entry": 33235,
+      "entry0": 5247,
+      "ave_cont": 4.366,
+      "ave_time": 6.525,
+      "ave_time0": 7.748
+     },
+     "QE3": {
+      "max": 49,
+      "entry": 33409,
+      "entry0": 5344,
+      "ave_cont": 4.258,
+      "ave_time": 6.33,
+      "ave_time0": 7.535
+     },
+     "QE1": {
+      "max": 55,
+      "entry": 33356,
+      "entry0": 5300,
+      "ave_cont": 4.665,
+      "ave_time": 6.946,
+      "ave_time0": 8.258
+     }
+    },
+    "RT": {
+     "mean": 10.106,
+     "sd": 10.557
+    },
+    "WQO": {
+     "mean": 0.909,
+     "sd": 1.973
+    }
+   },
+   {
+    "file": "report_p09_10.1.9__-__REPORT.txt",
+    "end_time": 50234.035,
+    "edge": [
+     {
+      "entries": 33431,
+      "util": 0.831,
+      "ave_time": 1.249
+     },
+     {
+      "entries": 33274,
+      "util": 0.829,
+      "ave_time": 1.252
+     },
+     {
+      "entries": 33295,
+      "util": 0.824,
+      "ave_time": 1.244
+     }
+    ],
+    "origin": {
+     "entries": 10104,
+     "util": 0.338,
+     "ave_time": 1.682
+    },
+    "queue": {
+     "QO": {
+      "max": 7,
+      "entry": 10104,
+      "entry0": 6638,
+      "ave_cont": 0.18,
+      "ave_time": 0.895,
+      "ave_time0": 2.608
+     },
+     "QE2": {
+      "max": 45,
+      "entry": 33274,
+      "entry0": 5608,
+      "ave_cont": 4.212,
+      "ave_time": 6.359,
+      "ave_time0": 7.648
+     },
+     "QE3": {
+      "max": 35,
+      "entry": 33295,
+      "entry0": 5858,
+      "ave_cont": 3.812,
+      "ave_time": 5.752,
+      "ave_time0": 6.98
+     },
+     "QE1": {
+      "max": 33,
+      "entry": 33431,
+      "entry0": 5714,
+      "ave_cont": 3.799,
+      "ave_time": 5.709,
+      "ave_time0": 6.886
+     }
+    },
+    "RT": {
+     "mean": 9.469,
+     "sd": 9.85
+    },
+    "WQO": {
+     "mean": 0.895,
+     "sd": 1.97
+    }
+   }
+  ]
+ },
+ "p07_10": {
+  "T": {
+   "mean": 85.8693,
+   "sd": 29.0079953424722,
+   "ci": 17.97934178500257,
+   "n": 10,
+   "min": 45.455,
+   "max": 136.53
+  },
+  "util": {
+   "mean": 0.9949,
+   "sd": 0.004067486256208431,
+   "ci": 0.002521054100525768,
+   "n": 10,
+   "min": 0.987,
+   "max": 0.998
+  },
+  "maxq": 429,
+  "runs": [
+   {
+    "file": "report_p07_10.1.10__-__REPORT.txt",
+    "end_time": 50345.643,
+    "edge": [
+     {
+      "entries": 33190,
+      "util": 0.814,
+      "ave_time": 1.235
+     },
+     {
+      "entries": 33290,
+      "util": 0.828,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33520,
+      "util": 0.818,
+      "ave_time": 1.228
+     }
+    ],
+    "origin": {
+     "entries": 30108,
+     "util": 0.998,
+     "ave_time": 1.668
+    },
+    "queue": {
+     "QO": {
+      "max": 336,
+      "entry": 30108,
+      "entry0": 59,
+      "ave_cont": 170.387,
+      "ave_time": 284.916,
+      "ave_time0": 285.476
+     },
+     "QE2": {
+      "max": 34,
+      "entry": 33290,
+      "entry0": 5456,
+      "ave_cont": 3.869,
+      "ave_time": 5.851,
+      "ave_time0": 6.998
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33520,
+      "entry0": 5989,
+      "ave_cont": 3.749,
+      "ave_time": 5.63,
+      "ave_time0": 6.855
+     },
+     "QE1": {
+      "max": 29,
+      "entry": 33190,
+      "entry0": 5932,
+      "ave_cont": 3.426,
+      "ave_time": 5.197,
+      "ave_time0": 6.328
+     }
+    },
+    "RT": {
+     "mean": 99.105,
+     "sd": 156.772
+    },
+    "WQO": {
+     "mean": 284.916,
+     "sd": 125.425
+    }
+   },
+   {
+    "file": "report_p07_10.1.1__-__REPORT.txt",
+    "end_time": 50393.783,
+    "edge": [
+     {
+      "entries": 33422,
+      "util": 0.821,
+      "ave_time": 1.238
+     },
+     {
+      "entries": 33476,
+      "util": 0.837,
+      "ave_time": 1.26
+     },
+     {
+      "entries": 33102,
+      "util": 0.819,
+      "ave_time": 1.248
+     }
+    ],
+    "origin": {
+     "entries": 29965,
+     "util": 0.998,
+     "ave_time": 1.679
+    },
+    "queue": {
+     "QO": {
+      "max": 317,
+      "entry": 29965,
+      "entry0": 36,
+      "ave_cont": 179.613,
+      "ave_time": 302.065,
+      "ave_time0": 302.428
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33476,
+      "entry0": 5388,
+      "ave_cont": 4.282,
+      "ave_time": 6.446,
+      "ave_time0": 7.683
+     },
+     "QE3": {
+      "max": 39,
+      "entry": 33102,
+      "entry0": 5987,
+      "ave_cont": 3.641,
+      "ave_time": 5.543,
+      "ave_time0": 6.766
+     },
+     "QE1": {
+      "max": 37,
+      "entry": 33422,
+      "entry0": 5904,
+      "ave_cont": 3.925,
+      "ave_time": 5.918,
+      "ave_time0": 7.187
+     }
+    },
+    "RT": {
+     "mean": 104.229,
+     "sd": 163.389
+    },
+    "WQO": {
+     "mean": 302.065,
+     "sd": 124.964
+    }
+   },
+   {
+    "file": "report_p07_10.1.2__-__REPORT.txt",
+    "end_time": 50015.024,
+    "edge": [
+     {
+      "entries": 33350,
+      "util": 0.83,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33382,
+      "util": 0.84,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33268,
+      "util": 0.823,
+      "ave_time": 1.237
+     }
+    ],
+    "origin": {
+     "entries": 30129,
+     "util": 0.997,
+     "ave_time": 1.655
+    },
+    "queue": {
+     "QO": {
+      "max": 179,
+      "entry": 30129,
+      "entry0": 74,
+      "ave_cont": 82.018,
+      "ave_time": 136.152,
+      "ave_time0": 136.487
+     },
+     "QE2": {
+      "max": 41,
+      "entry": 33382,
+      "entry0": 5330,
+      "ave_cont": 4.077,
+      "ave_time": 6.108,
+      "ave_time0": 7.269
+     },
+     "QE3": {
+      "max": 32,
+      "entry": 33268,
+      "entry0": 5768,
+      "ave_cont": 3.798,
+      "ave_time": 5.71,
+      "ave_time0": 6.908
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33350,
+      "entry0": 5594,
+      "ave_cont": 4.496,
+      "ave_time": 6.742,
+      "ave_time0": 8.101
+     }
+    },
+    "RT": {
+     "mean": 54.98,
+     "sd": 79.154
+    },
+    "WQO": {
+     "mean": 136.152,
+     "sd": 56.8
+    }
+   },
+   {
+    "file": "report_p07_10.1.3__-__REPORT.txt",
+    "end_time": 50689.305,
+    "edge": [
+     {
+      "entries": 33373,
+      "util": 0.82,
+      "ave_time": 1.245
+     },
+     {
+      "entries": 33099,
+      "util": 0.819,
+      "ave_time": 1.254
+     },
+     {
+      "entries": 33528,
+      "util": 0.829,
+      "ave_time": 1.253
+     }
+    ],
+    "origin": {
+     "entries": 30202,
+     "util": 0.998,
+     "ave_time": 1.676
+    },
+    "queue": {
+     "QO": {
+      "max": 412,
+      "entry": 30202,
+      "entry0": 42,
+      "ave_cont": 178.69,
+      "ave_time": 299.903,
+      "ave_time0": 300.321
+     },
+     "QE2": {
+      "max": 36,
+      "entry": 33099,
+      "entry0": 5592,
+      "ave_cont": 3.946,
+      "ave_time": 6.043,
+      "ave_time0": 7.271
+     },
+     "QE3": {
+      "max": 42,
+      "entry": 33528,
+      "entry0": 5466,
+      "ave_cont": 4.2,
+      "ave_time": 6.35,
+      "ave_time0": 7.587
+     },
+     "QE1": {
+      "max": 41,
+      "entry": 33373,
+      "entry0": 5729,
+      "ave_cont": 4.074,
+      "ave_time": 6.187,
+      "ave_time0": 7.469
+     }
+    },
+    "RT": {
+     "mean": 104.568,
+     "sd": 181.434
+    },
+    "WQO": {
+     "mean": 299.903,
+     "sd": 191.517
+    }
+   },
+   {
+    "file": "report_p07_10.1.4__-__REPORT.txt",
+    "end_time": 50679.419,
+    "edge": [
+     {
+      "entries": 33325,
+      "util": 0.828,
+      "ave_time": 1.259
+     },
+     {
+      "entries": 33598,
+      "util": 0.829,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 33077,
+      "util": 0.811,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 29977,
+     "util": 0.995,
+     "ave_time": 1.682
+    },
+    "queue": {
+     "QO": {
+      "max": 387,
+      "entry": 29977,
+      "entry0": 145,
+      "ave_cont": 146.943,
+      "ave_time": 248.423,
+      "ave_time0": 249.631
+     },
+     "QE2": {
+      "max": 48,
+      "entry": 33598,
+      "entry0": 5389,
+      "ave_cont": 4.393,
+      "ave_time": 6.626,
+      "ave_time0": 7.891
+     },
+     "QE3": {
+      "max": 33,
+      "entry": 33077,
+      "entry0": 5930,
+      "ave_cont": 3.654,
+      "ave_time": 5.598,
+      "ave_time0": 6.821
+     },
+     "QE1": {
+      "max": 39,
+      "entry": 33325,
+      "entry0": 5365,
+      "ave_cont": 3.871,
+      "ave_time": 5.887,
+      "ave_time0": 7.017
+     }
+    },
+    "RT": {
+     "mean": 88.26,
+     "sd": 167.433
+    },
+    "WQO": {
+     "mean": 248.423,
+     "sd": 205.483
+    }
+   },
+   {
+    "file": "report_p07_10.1.5__-__REPORT.txt",
+    "end_time": 50247.912,
+    "edge": [
+     {
+      "entries": 33329,
+      "util": 0.837,
+      "ave_time": 1.261
+     },
+     {
+      "entries": 33693,
+      "util": 0.838,
+      "ave_time": 1.25
+     },
+     {
+      "entries": 32978,
+      "util": 0.822,
+      "ave_time": 1.252
+     }
+    ],
+    "origin": {
+     "entries": 29759,
+     "util": 0.995,
+     "ave_time": 1.681
+    },
+    "queue": {
+     "QO": {
+      "max": 325,
+      "entry": 29759,
+      "entry0": 115,
+      "ave_cont": 120.342,
+      "ave_time": 203.197,
+      "ave_time0": 203.986
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33693,
+      "entry0": 5268,
+      "ave_cont": 4.259,
+      "ave_time": 6.352,
+      "ave_time0": 7.529
+     },
+     "QE3": {
+      "max": 38,
+      "entry": 32978,
+      "entry0": 5592,
+      "ave_cont": 3.861,
+      "ave_time": 5.883,
+      "ave_time0": 7.085
+     },
+     "QE1": {
+      "max": 35,
+      "entry": 33329,
+      "entry0": 5232,
+      "ave_cont": 4.17,
+      "ave_time": 6.286,
+      "ave_time0": 7.457
+     }
+    },
+    "RT": {
+     "mean": 74.351,
+     "sd": 127.289
+    },
+    "WQO": {
+     "mean": 203.197,
+     "sd": 137.077
+    }
+   },
+   {
+    "file": "report_p07_10.1.6__-__REPORT.txt",
+    "end_time": 50076.248,
+    "edge": [
+     {
+      "entries": 33195,
+      "util": 0.832,
+      "ave_time": 1.255
+     },
+     {
+      "entries": 33234,
+      "util": 0.827,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33571,
+      "util": 0.833,
+      "ave_time": 1.243
+     }
+    ],
+    "origin": {
+     "entries": 29802,
+     "util": 0.987,
+     "ave_time": 1.659
+    },
+    "queue": {
+     "QO": {
+      "max": 204,
+      "entry": 29802,
+      "entry0": 394,
+      "ave_cont": 62.702,
+      "ave_time": 105.359,
+      "ave_time0": 106.77
+     },
+     "QE2": {
+      "max": 35,
+      "entry": 33234,
+      "entry0": 5556,
+      "ave_cont": 4.026,
+      "ave_time": 6.066,
+      "ave_time0": 7.284
+     },
+     "QE3": {
+      "max": 40,
+      "entry": 33571,
+      "entry0": 5401,
+      "ave_cont": 4.362,
+      "ave_time": 6.506,
+      "ave_time0": 7.754
+     },
+     "QE1": {
+      "max": 40,
+      "entry": 33195,
+      "entry0": 5412,
+      "ave_cont": 4.299,
+      "ave_time": 6.485,
+      "ave_time0": 7.749
+     }
+    },
+    "RT": {
+     "mean": 45.455,
+     "sd": 73.191
+    },
+    "WQO": {
+     "mean": 105.359,
+     "sd": 80.475
+    }
+   },
+   {
+    "file": "report_p07_10.1.7__-__REPORT.txt",
+    "end_time": 50480.388,
+    "edge": [
+     {
+      "entries": 33516,
+      "util": 0.828,
+      "ave_time": 1.247
+     },
+     {
+      "entries": 33245,
+      "util": 0.828,
+      "ave_time": 1.257
+     },
+     {
+      "entries": 33239,
+      "util": 0.829,
+      "ave_time": 1.259
+     }
+    ],
+    "origin": {
+     "entries": 29968,
+     "util": 0.988,
+     "ave_time": 1.664
+    },
+    "queue": {
+     "QO": {
+      "max": 290,
+      "entry": 29968,
+      "entry0": 388,
+      "ave_cont": 73.407,
+      "ave_time": 123.652,
+      "ave_time0": 125.274
+     },
+     "QE2": {
+      "max": 37,
+      "entry": 33245,
+      "entry0": 5493,
+      "ave_cont": 4.199,
+      "ave_time": 6.376,
+      "ave_time0": 7.638
+     },
+     "QE3": {
+      "max": 36,
+      "entry": 33239,
+      "entry0": 5464,
+      "ave_cont": 4.025,
+      "ave_time": 6.112,
+      "ave_time0": 7.315
+     },
+     "QE1": {
+      "max": 43,
+      "entry": 33516,
+      "entry0": 5548,
+      "ave_cont": 4.11,
+      "ave_time": 6.19,
+      "ave_time0": 7.418
+     }
+    },
+    "RT": {
+     "mean": 51.028,
+     "sd": 88.872
+    },
+    "WQO": {
+     "mean": 123.652,
+     "sd": 107.023
+    }
+   },
+   {
+    "file": "report_p07_10.1.8__-__REPORT.txt",
+    "end_time": 50255.734,
+    "edge": [
+     {
+      "entries": 33356,
+      "util": 0.831,
+      "ave_time": 1.253
+     },
+     {
+      "entries": 33235,
+      "util": 0.832,
+      "ave_time": 1.258
+     },
+     {
+      "entries": 33409,
+      "util": 0.828,
+      "ave_time": 1.245
+     }
+    ],
+    "origin": {
+     "entries": 30013,
+     "util": 0.997,
+     "ave_time": 1.67
+    },
+    "queue": {
+     "QO": {
+      "max": 429,
+      "entry": 30013,
+      "entry0": 69,
+      "ave_cont": 243.105,
+      "ave_time": 407.071,
+      "ave_time0": 408.009
+     },
+     "QE2": {
+      "max": 46,
+      "entry": 33235,
+      "entry0": 5247,
+      "ave_cont": 4.315,
+      "ave_time": 6.525,
+      "ave_time0": 7.748
+     },
+     "QE3": {
+      "max": 49,
+      "entry": 33409,
+      "entry0": 5344,
+      "ave_cont": 4.208,
+      "ave_time": 6.33,
+      "ave_time0": 7.535
+     },
+     "QE1": {
+      "max": 55,
+      "entry": 33356,
+      "entry0": 5300,
+      "ave_cont": 4.61,
+      "ave_time": 6.946,
+      "ave_time0": 8.258
+     }
+    },
+    "RT": {
+     "mean": 136.53,
+     "sd": 224.64
+    },
+    "WQO": {
+     "mean": 407.071,
+     "sd": 197.802
+    }
+   },
+   {
+    "file": "report_p07_10.1.9__-__REPORT.txt",
+    "end_time": 50547.86,
+    "edge": [
+     {
+      "entries": 33431,
+      "util": 0.826,
+      "ave_time": 1.249
+     },
+     {
+      "entries": 33274,
+      "util": 0.824,
+      "ave_time": 1.252
+     },
+     {
+      "entries": 33295,
+      "util": 0.819,
+      "ave_time": 1.244
+     }
+    ],
+    "origin": {
+     "entries": 30152,
+     "util": 0.996,
+     "ave_time": 1.67
+    },
+    "queue": {
+     "QO": {
+      "max": 387,
+      "entry": 30152,
+      "entry0": 100,
+      "ave_cont": 171.057,
+      "ave_time": 286.766,
+      "ave_time0": 287.72
+     },
+     "QE2": {
+      "max": 45,
+      "entry": 33274,
+      "entry0": 5608,
+      "ave_cont": 4.186,
+      "ave_time": 6.359,
+      "ave_time0": 7.648
+     },
+     "QE3": {
+      "max": 35,
+      "entry": 33295,
+      "entry0": 5858,
+      "ave_cont": 3.788,
+      "ave_time": 5.752,
+      "ave_time0": 6.98
+     },
+     "QE1": {
+      "max": 33,
+      "entry": 33431,
+      "entry0": 5714,
+      "ave_cont": 3.776,
+      "ave_time": 5.709,
+      "ave_time0": 6.886
+     }
+    },
+    "RT": {
+     "mean": 100.187,
+     "sd": 167.336
+    },
+    "WQO": {
+     "mean": 286.766,
+     "sd": 161.851
+    }
+   }
+  ]
+ }
+}

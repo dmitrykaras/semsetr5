@@ -256,6 +256,4 @@ def figure_chart(kv):
 
 
 if __name__ == "__main__":
-    values = read_keyvalues()
     print(figure_scheme())
-    print(figure_chart(values))
